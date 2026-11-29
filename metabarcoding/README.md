@@ -2,15 +2,52 @@
 
 ## Overview
 
-This repository contains a reproducible, containerized bioinformatics workflow for processing environmental DNA (eDNA) metabarcoding data and evaluating the effects of analytical parameter choices on downstream ASV recovery and taxonomic assignment.
+This repository contains a reproducible bioinformatics workflow for processing environmental DNA (eDNA) metabarcoding data and evaluating the effects of analytical parameter choices on downstream amplicon sequence variant (ASV) recovery and taxonomic assignment.
 
 The pipeline is designed to support high-throughput metabarcoding studies in which researchers need not only to generate sequence-based biological evidence, but also to understand how bioinformatic processing decisions influence the resulting data.
 
-Built using **QIIME 2**, **Snakemake**, and **Docker**, the workflow integrates sequence preparation, read processing, amplicon sequence variant (ASV) inference, ASV filtering, reference-sequence retrieval, taxonomic assignment, and downstream evaluation and visualization.
+Built using **QIIME 2**, **Snakemake**, and **Conda**, the workflow integrates sequence preparation, read processing, ASV inference, ASV filtering, reference-sequence retrieval, taxonomic assignment, and downstream evaluation, synthesis, and visualization.
 
 A central feature of the pipeline is its structured experimental framework. Rather than treating a single set of bioinformatic parameters as inherently optimal, the workflow allows researchers to systematically evaluate alternative parameter configurations against a defined baseline. This provides an empirical basis for understanding the sensitivity of ASV recovery and taxonomic assignments to analytical choices.
 
 The workflow was developed in the context of environmental DNA monitoring and freshwater mussel research, but its modular design is intended to support adaptation to other metabarcoding applications.
+
+## Downloading the pipeline
+
+The complete project is available in the GitHub repository:
+
+**[USGS Aquatic Biodiversity Pipeline](https://github.com/InvasiveH8ter/usgs-aquatic-biodiversity-pipeline)**
+
+To obtain the metabarcoding pipeline:
+
+1. Open the GitHub repository.
+2. Select **Code**, then **Download ZIP**.
+3. Extract the downloaded repository to a location on your computer.
+4. Open the extracted project and locate the `metabarcoding/` directory.
+
+The `metabarcoding/` directory contains the complete Version 1.0 pipeline, including its configuration files, reference resources, workflow definitions, analysis scripts, and documentation.
+
+Users should work from this extracted project directory rather than attempting to run individual workflow files from an arbitrary location.
+
+**Important:** The GitHub repository contains the pipeline software and supporting project resources, not the raw sequencing data or generated analysis results. Raw sequencing files must be obtained separately and placed in the appropriate project directory as described in the execution walkthrough.
+
+### Documentation: where to start
+
+The documentation is organized into walkthroughs so that users can complete installation, configuration, and execution in manageable stages.
+
+| Document | Purpose | Intended audience |
+|---|---|---|
+| `GETTING_STARTED.md` | Initial Windows software setup, Docker Desktop, WSL2, Conda, environment preparation, and initial workflow checks | New users |
+| `PIPELINE_SETUP_AND_EXECUTION.md` | Project initialization, configuration of `config.yml` and `experiments.yml`, raw-data preparation, workflow validation, and staged pipeline execution | Users preparing to process data |
+| `README.md` | Scientific background, workflow architecture, analytical objectives, expected outputs, and interpretation | All users |
+
+**Recommended reading order:**
+
+1. Start with `GETTING_STARTED.md` to prepare the Windows and Linux computational environment.
+2. Follow `PIPELINE_SETUP_AND_EXECUTION.md` to initialize the project, configure the pipeline, and execute the initial processing stages.
+3. Refer to this README for the scientific rationale, workflow structure, analytical methods, and interpretation of outputs.
+
+The pipeline should not necessarily be executed as one uninterrupted workflow. The execution walkthrough describes how to validate the project and run the initial processing stages before launching the much larger set of parameter-evaluation experiments.
 
 ## Scientific and analytical objectives
 
@@ -28,13 +65,23 @@ Importantly, the objective is not to identify a universally optimal parameter co
 
 ## Workflow architecture
 
-The pipeline is organized into sequential processing stages followed by parallel evaluation, synthesis, and visualization components.
+The pipeline is organized into sequential processing stages followed by evaluation, synthesis, and visualization components.
 
 ### General workflow
 
-To Be Added
+The principal processing sequence is:
 
-*Figure 1. Conceptual overview of the metabarcoding workflow and its parameter-evaluation framework. Evaluation components use standardized outputs from the corresponding processing stages to quantify the effects of alternative configurations.*
+1. Sample preparation and input validation
+2. Primer trimming and read preparation using Cutadapt
+3. DADA2 denoising and ASV inference
+4. ASV filtering
+5. BLAST reference-sequence retrieval
+6. Taxonomic assignment under configurable thresholds
+7. Evaluation of parameter effects
+8. Synthesis of evaluation outputs
+9. Visualization and reporting
+
+The evaluation framework operates alongside the processing workflow. It uses standardized outputs from the corresponding processing stages to quantify the effects of alternative parameter configurations.
 
 ### 1. Sample preparation and read processing
 
@@ -119,8 +166,8 @@ The pipeline uses the following primary software components:
 
 | Software | Role |
 |---|---|
-| Docker Desktop | Container runtime and computational environment management |
-| WSL2 | Linux environment for Windows-based execution |
+| Windows Subsystem for Linux 2 (WSL2) | Linux execution environment for Windows-based users |
+| Docker Desktop | Container and supporting software management within the documented Windows setup |
 | Conda / Mamba | Environment and dependency management |
 | QIIME 2 | Amplicon sequence processing framework |
 | DADA2 | ASV inference and denoising |
@@ -129,21 +176,20 @@ The pipeline uses the following primary software components:
 | Snakemake | Workflow orchestration, dependency management, and execution |
 | Python | Evaluation, synthesis, validation, and visualization scripts |
 
-Specific software versions and installation instructions are provided in the accompanying setup documentation.
+The current workflow uses a dedicated Conda environment, `rachis-qiime2-2026.4`, for pipeline execution. The accompanying setup documentation describes the intended Windows, WSL2, and software installation process.
 
-The workflow is designed to minimize dependence on the host operating system by using a controlled computational environment. This supports reproducibility and reduces the need for users to independently configure every bioinformatics dependency.
+Specific software versions, installation instructions, and environment configuration details are provided in `GETTING_STARTED.md`.
 
 ## Repository organization
 
 The metabarcoding pipeline is organized into modular workflow components.
 
-The principal directories and their roles are:
-
 | Directory | Purpose |
 |---|---|
 | `config/` | Configuration files defining processing settings and parameter experiments |
+| `references/` | Marker-specific reference FASTA files and associated BLAST database files |
 | `resources/` | Sample metadata and supporting reference resources |
-| `data/` | Raw sequencing data and associated inputs |
+| `data/` | Location for raw sequencing data and associated inputs |
 | `workflow/` | Snakemake workflow definitions and supporting scripts |
 | `workflow/rules/` | Modular Snakemake rule files defining processing, evaluation, synthesis, and visualization stages |
 | `workflow/scripts/` | Python scripts used for data processing, evaluation, synthesis, validation, and visualization |
@@ -151,6 +197,8 @@ The principal directories and their roles are:
 | `logs/` | Workflow execution logs and diagnostic information |
 
 Actual directory contents may vary depending on the project configuration and the stages executed.
+
+Raw sequencing data and generated results are not included in the GitHub release. The `data/`, `results/`, and `logs/` directories are project working locations rather than pre-populated analysis datasets.
 
 ## Expected outputs and functionality
 
@@ -221,20 +269,6 @@ Consequently, several considerations are important when interpreting the results
 
 The pipeline is intended to make these limitations and analytical trade-offs more transparent.
 
-## Documentation and getting started
-
-Detailed documentation is divided into several walkthroughs so that users can complete setup and execution in manageable stages.
-
-The following documents are intended to accompany this README:
-
-1. **Initial software and dependencies** — Installation and configuration of Docker Desktop, WSL2, Conda/Mamba, and the initial computational environment.
-
-2. **Pipeline setup and execution** — Configuration of the pipeline's primary configuration files, initialization of Docker, installation of any additional container dependencies, workflow validation, dry runs, and strategic execution of the processing stages.
-
-3. **Advanced pipeline customization** — Instructions for adapting the workflow to independent sequencing datasets, alternative marker genes, custom primer pairs, reference databases, and additional parameter experiments.
-
-The pipeline should not necessarily be executed as a single uninterrupted workflow. Some processing and evaluation stages can require substantial computational time, particularly when many parameter combinations are evaluated. The execution walkthrough will therefore describe how to run selected workflow stages, inspect intermediate outputs, and use dry runs to understand the computational requirements before launching larger jobs.
-
 ## Version 1.0 scope
 
 Version 1.0 establishes the core metabarcoding processing and parameter-evaluation framework.
@@ -260,8 +294,8 @@ Potential future development will focus on extending the analytical and reportin
 
 Areas for future development may include:
 
-- ASV clustering, mock community comparisons and replicate post hoc analyses
-- Effect on rare taxon/read retention and effect on biodiversity metrics
+- ASV clustering, mock community comparisons, and replicate post hoc analyses
+- Effects on rare taxon/read retention and biodiversity metrics
 - Additional parameter experiments and evaluation metrics
 - Expanded reference-database support and database-specific validation
 - Additional marker genes and primer configurations
@@ -269,7 +303,7 @@ Areas for future development may include:
 - Expanded visualization and reporting functionality
 - Additional validation and quality-control procedures
 - Streamlined execution and resource-management options for larger datasets
-- Improved support for reproducible publication-ready reporting
+- Improved support for reproducible, publication-ready reporting
 
 Future additions will be evaluated in the context of the existing workflow architecture rather than incorporated as independent, disconnected analysis steps.
 
