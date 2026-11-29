@@ -1,0 +1,115 @@
+# ============================================================
+# PROJECT CONFIGURATION
+# ============================================================
+
+threads: 10
+
+# Project root as mounted inside the QIIME 2 / workflow container
+base_dir: /qiime2_project
+
+# Input data
+fastq_subdir: data
+metadata: resources/metadata.tsv
+experiments_config: config/experiments.yml
+# Deterministic subset for workflow testing.
+# Set to 0 for the complete dataset.
+test_fraction: 0
+test_seed: 42
+
+
+# ============================================================
+# MARKER-SPECIFIC CONFIGURATION
+# ============================================================
+
+markers:
+
+  COI:
+
+    # --------------------------------------------------------
+    # Primer sequences
+    # --------------------------------------------------------
+
+    primer_f: AGKCTTTTRATTCGDGCTGA
+    primer_r: CCAGTHCCAACACCHCTCTC
+
+    # --------------------------------------------------------
+    # Reference database
+    # --------------------------------------------------------
+
+    ref_db: references/COI_ref/COI_ref
+    ref_fasta: references/COI_ref/COI.fasta
+
+    # --------------------------------------------------------
+    # Cutadapt
+    # --------------------------------------------------------
+
+    cutadapt:
+      enabled: true
+      error_rate: 0.1
+      discard_untrimmed: true
+      overlap: 10
+
+    # --------------------------------------------------------
+    # Fixed DADA2 settings
+    # --------------------------------------------------------
+
+    # Primers are removed by Cutadapt, so trim-left remains 0.
+    trimleft_f: 0
+    trimleft_r: 0
+
+    # Fixed after selecting suitable lengths for this marker.
+    trunc_len_f: 130
+    trunc_len_r: 130
+
+
+  ND1:
+
+    # --------------------------------------------------------
+    # Primer sequences
+    # --------------------------------------------------------
+
+    primer_f: CAAMTYCGAAARGGYCC
+    primer_r: GGCTCARCCTGYTATDARDGT
+
+    # --------------------------------------------------------
+    # Reference database
+    # --------------------------------------------------------
+
+    ref_db: references/ND1_ref/ND1_ref
+    ref_fasta: references/ND1_ref/ND1.fasta
+
+    # --------------------------------------------------------
+    # Cutadapt
+    # --------------------------------------------------------
+
+    cutadapt:
+      enabled: true
+      error_rate: 0.1
+      discard_untrimmed: true
+      overlap: 10
+
+    # --------------------------------------------------------
+    # Fixed DADA2 settings
+    # --------------------------------------------------------
+
+    trimleft_f: 0
+    trimleft_r: 0
+
+    trunc_len_f: 130
+    trunc_len_r: 130
+
+
+# ============================================================
+# CONTROL SAMPLES
+# ============================================================
+
+controls:
+
+  ntc_samples:
+    - 29-NTC
+
+  mock_samples:
+    - 25-MOCK-A
+    - 26-MOCK-B
+
+  mock_expected: resources/mock_expected.tsv
