@@ -66,7 +66,7 @@ The modeling workflow uses a dedicated Conda environment named `workshop_model`.
 In PowerShell, run:
 
 ```powershell
-conda create -n workshop_model -c conda-forge --strict-channel-priority python=3.11 pandas numpy geopandas rasterio fiona shapely affine networkx scikit-learn scipy scikit-gstat gstools pykrige matplotlib seaborn requests pygbif joblib tqdm earthengine-api openpyxl jupyterlab ipykernel -y
+conda create -n workshop_model -c conda-forge --strict-channel-priority python=3.11 pandas numpy geopandas rasterio fiona shapely affine networkx scikit-learn scipy scikit-gstat gstools pykrige matplotlib seaborn requests pygbif joblib tqdm earthengine-api openpyxl jupyterlab jupyterlab_widgets ipywidgets ipykernel -y
 ```
 
 This command creates the environment, installs Python 3.11, and installs the packages required by the predictor preparation and SDM workflows.
