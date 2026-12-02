@@ -17,18 +17,17 @@ It assumes the user is starting with a Windows computer and has not previously i
 By the end of this guide, you should be able to:
 
 1. Install and configure Windows Subsystem for Linux 2 (WSL2).
-2. Install Docker Desktop and enable its WSL2 integration.
-3. Install Conda inside the WSL2 Linux environment.
-4. Create the separate Conda environments required by the pipeline.
-5. Install and verify QIIME 2 and Snakemake.
-6. Download the project repository and its Git LFS reference files.
-7. Prepare the project directory and identify where sequencing data belong.
-8. Open Windows PowerShell and launch the Linux environment.
-9. Initialize the pipeline configuration and perform an initial Snakemake dry run.
+2. Install Conda inside the WSL2 Linux environment.
+3. Create the separate Conda environments required by the pipeline.
+4. Install and verify QIIME 2 and Snakemake.
+5. Download the project repository and its Git LFS reference files.
+6. Prepare the project directory and identify where sequencing data belong.
+7. Open Windows PowerShell and launch the Linux environment.
+8. Initialize the pipeline configuration and perform an initial Snakemake dry run.
 
 This guide covers software setup and initial workflow validation. Detailed instructions for preparing a new sequencing dataset, editing metadata, modifying experimental parameters, and executing the complete analytical workflow will be provided in the subsequent pipeline setup and execution guide.
 
-> **Important:** The current pipeline uses Conda-managed environments directly within WSL2. Docker Desktop is installed and configured as part of the intended software environment, but the current committed Snakefile does not invoke Docker to execute its rules. Do not assume that installing Docker alone installs QIIME 2 or makes the workflow executable.
+> **Important:** The current pipeline uses Conda-managed environments directly within WSL2. 
 
 ## 2. Understanding the software environment
 
@@ -39,7 +38,6 @@ The pipeline uses several software components that perform different functions.
 | Windows | Host operating system |
 | WSL2 | Provides a Linux environment within Windows |
 | Ubuntu | Linux distribution used to run the workflow |
-| Docker Desktop | Installs and manages the Docker container runtime, integrated with WSL2 |
 | Conda | Creates and manages isolated software environments |
 | QIIME 2 | Performs sequence-processing and amplicon analysis operations |
 | DADA2 | Performs sequence denoising and ASV inference |
@@ -60,7 +58,6 @@ For this project, the recommended arrangement is:
 - WSL2 provides the Linux operating environment.
 - Ubuntu runs Conda and the pipeline.
 - Conda maintains separate environments for Snakemake and QIIME 2.
-- Docker Desktop provides a configured container runtime and WSL2 integration.
 
 ### 2.2 Two separate Conda environments
 
