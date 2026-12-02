@@ -210,17 +210,17 @@ WSL2 automatically mounts the Windows C: drive at:
 
 For example, if the dataset was extracted to:
 
-C:\Users\YOUR_USERNAME\USGS_WI\example_fastq
+C:\Users\YOUR_USERNAME\RAW_DATA\example_fastq
 
 The equivalent Ubuntu path is:
 
-/mnt/c/Users/YOUR_USERNAME/USGS_WI/example_fastq
+/mnt/c/Users/YOUR_USERNAME/RAW_DATA/example_fastq
 
 No additional filesystem mounting configuration is necessary.
 
 To verify that Ubuntu can access the extracted files, run:
 
-ls -lh /mnt/c/Users/YOUR_USERNAME/USGS_WI/example_fastq
+ls -lh /mnt/c/Users/YOUR_USERNAME/RAW_DATA/example_fastq
 
 Replace YOUR_USERNAME with your Windows username.
 
@@ -232,7 +232,7 @@ Running Snakemake and QIIME 2 directly against files stored in the Linux filesys
 
 Use the following command, substituting your Windows username and extraction directory as necessary:
 
-find /mnt/c/Users/YOUR_USERNAME/USGS_WI/example_fastq \
+find /mnt/c/Users/YOUR_USERNAME/RAW_DATA/example_fastq \
     -type f \
     -name '*.fastq.gz' \
     -exec cp -n {} data/ \;
@@ -1444,15 +1444,41 @@ snakemake \
 
 This command previews the default target and should not execute the jobs.
 
-Review the job summary carefully.
+Review the job summary carefully. Confirm that the expected downstream rules and job counts are included.
 
 Do not remove `--dry-run` until the full job expansion has been reviewed and the user is ready to proceed.
 
-### 11.4 Launch downstream analyses
+### 11.4 Run BLAST and taxonomy processing
 
-The downstream workflow should be launched using the default target only after the core processing checkpoint and downstream job review are complete.
+Before launching the remaining downstream analyses, generate the BLAST results and taxonomy artifacts required by the evaluation and synthesis workflows.
 
-The full execution command is:
+Run:
+
+```bash
+snakemake \
+    --snakefile workflow/Snakefile \
+    --cores 10 \
+    --printshellcmds \
+    --until assign_taxonomy
+```
+
+This command executes the workflow dependencies needed to reach the `taxonomy_artifacts` target. It allows the required BLAST searches and taxonomy processing to complete before downstream evaluation begins.
+
+Review the terminal output and confirm that the BLAST and taxonomy jobs complete successfully.
+
+**Important:** The `taxonomy_artifacts` target must be available in the Snakefile. If Snakemake reports that the target is missing, inspect the available rules with:
+
+```bash
+snakemake \
+    --snakefile workflow/Snakefile \
+    --list
+```
+
+Do not proceed to downstream evaluation until the required taxonomy assignment files have been generated.
+
+### 11.5 Launch the remaining downstream analyses
+
+After BLAST and taxonomy processing have completed successfully, launch the remaining downstream workflow using the default target:
 
 ```bash
 snakemake \
@@ -1461,15 +1487,13 @@ snakemake \
     --printshellcmds
 ```
 
-This is the full workflow command.
+This is the full workflow command. Snakemake will evaluate the default target, identify which jobs remain incomplete, and execute the required downstream analyses. Previously completed, up-to-date jobs should not be rerun unnecessarily.
 
 **Do not use this command as the initial test of a new installation or dataset.**
 
 It requests the default target and can initiate the complete downstream analysis.
 
 The appropriate number of cores depends on available memory and CPU resources. Increasing the core count does not guarantee faster execution if memory becomes limiting.
-
----
 
 ## 12. Monitoring execution
 
