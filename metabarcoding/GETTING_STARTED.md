@@ -211,75 +211,14 @@ git lfs version
 
 ---
 
-## 4. Install Docker Desktop
 
-Docker Desktop provides the Docker engine and graphical interface used to manage containers on Windows.
-
-### 4.1 Download Docker Desktop
-
-Visit:
-
-https://www.docker.com/products/docker-desktop/
-
-Download the Windows installer appropriate for your computer.
-
-Run the installer and follow the installation prompts.
-
-When offered the option, select the **WSL 2 backend**.
-
-Restart Windows if requested.
-
-### 4.2 Start Docker Desktop
-
-1. Open Docker Desktop from the Windows Start menu.
-2. Accept the applicable terms.
-3. Allow Docker Desktop to complete its initial startup.
-4. Wait until the application indicates that the Docker engine is running.
-
-### 4.3 Enable WSL2 integration
-
-In Docker Desktop:
-
-1. Open **Settings**.
-2. Select **General**.
-3. Verify that **Use the WSL 2 based engine** is enabled.
-4. Select **Resources → WSL Integration**.
-5. Enable integration for your Ubuntu distribution.
-6. Select **Apply & Restart** if prompted.
-
-This makes Docker commands available from the Ubuntu terminal.
-
-### 4.4 Verify Docker from Ubuntu
-
-Return to the Ubuntu terminal and enter:
-
-```bash
-docker version
-```
-
-The output should include both a client and server section.
-
-Next, test the Docker installation:
-
-```bash
-docker run --rm hello-world
-```
-
-Docker should download and execute a small test container and display a successful installation message.
-
-If this works, Docker Desktop and WSL2 integration are functioning.
-
-**Note:** Docker is not currently the execution mechanism used by the committed Snakefile. This test verifies Docker's installation and WSL2 integration; it does not run the metabarcoding workflow.
-
----
-
-## 5. Install Conda inside Ubuntu
+## 4. Install Conda inside Ubuntu
 
 Conda must be installed inside the WSL2 Ubuntu environment. Installing Conda only in Windows does not provide the Linux environment required by this workflow.
 
 This guide uses Miniforge, a Conda distribution maintained by the conda-forge community.
 
-### 5.1 Download Miniforge
+### 4.1 Download Miniforge
 
 In the Ubuntu terminal, enter:
 
@@ -320,7 +259,7 @@ Then reload the shell:
 source ~/.bashrc
 ```
 
-### 5.2 Verify Conda
+### 4.2 Verify Conda
 
 Enter:
 
@@ -346,7 +285,7 @@ The output should identify the Linux platform and the active Conda installation.
 
 ---
 
-## 6. Install the QIIME 2 environment
+## 5. Install the QIIME 2 environment
 
 The current pipeline is configured to use QIIME 2 release 2026.4.
 
@@ -354,7 +293,7 @@ The environment name must match the name specified in the workflow:
 
 `rachis-qiime2-2026.4`
 
-### 6.1 Create the QIIME 2 environment
+### 5.1 Create the QIIME 2 environment
 
 Run:
 
@@ -370,7 +309,7 @@ Installation may take some time because QIIME 2 includes numerous scientific and
 
 Allow Conda to finish resolving and installing the environment.
 
-### 6.2 Verify QIIME 2
+### 5.2 Verify QIIME 2
 
 Run:
 
@@ -398,7 +337,7 @@ When finished testing, return to the base environment:
 conda deactivate
 ```
 
-### 6.3 Confirm the environment exists
+### 5.3 Confirm the environment exists
 
 ```bash
 conda env list
@@ -412,13 +351,13 @@ rachis-qiime2-2026.4
 
 ---
 
-## 7. Install the Snakemake environment
+## 6. Install the Snakemake environment
 
 Snakemake controls the order in which pipeline operations are performed and determines which outputs need to be created or updated.
 
 The current tested workflow uses Snakemake 9.27.1.
 
-### 7.1 Create the environment
+### 6.1 Create the environment
 
 Create a separate environment containing Snakemake and the supporting Python packages:
 
@@ -451,7 +390,7 @@ The `blast` package provides the `blastn` executable used by the workflow's BLAS
 
 **Dependency note:** This is the initial environment specification for the draft. Before publishing the walkthrough as a fully reproducible installation recipe, the complete Python import requirements should be checked against every workflow script and captured in a versioned environment file.
 
-### 7.2 Activate Snakemake
+### 6.2 Activate Snakemake
 
 ```bash
 conda activate snakemake
@@ -463,7 +402,7 @@ Your terminal prompt should now begin with:
 (snakemake)
 ```
 
-### 7.3 Verify Snakemake
+### 6.3 Verify Snakemake
 
 ```bash
 snakemake --version
@@ -493,7 +432,7 @@ Verify BLAST:
 blastn -version
 ```
 
-### 7.4 Verify both environments
+### 6.4 Verify both environments
 
 Run:
 
@@ -513,9 +452,9 @@ The `snakemake` environment should be active.
 
 ---
 
-## 8. Download the GitHub repository
+## 7. Download the GitHub repository
 
-### 8.1 Create a project directory
+### 7.1 Create a project directory
 
 For best performance, store the working project inside the Linux filesystem rather than under the Windows-mounted `/mnt/c` directory.
 
@@ -526,7 +465,7 @@ mkdir -p ~/projects
 cd ~/projects
 ```
 
-### 8.2 Clone the repository
+### 7.2 Clone the repository
 
 Run:
 
@@ -571,7 +510,7 @@ Navigate into it:
 cd metabarcoding
 ```
 
-### 8.3 Download Git LFS reference files
+### 7.3 Download Git LFS reference files
 
 The COI reference FASTA is stored using Git Large File Storage (LFS).
 
@@ -602,9 +541,9 @@ The reference database index files are also included in the repository. They sho
 
 ---
 
-## 9. Prepare the metabarcoding project directory
+## 8. Prepare the metabarcoding project directory
 
-### 9.1 Understand the directory structure
+### 8.1 Understand the directory structure
 
 The metabarcoding project uses the following layout:
 
@@ -639,7 +578,7 @@ metabarcoding/
 
 Some directories, including `data/`, `results/`, and `logs/`, are created or populated locally and are not necessarily present in a fresh GitHub checkout.
 
-### 9.2 Create the sequencing data directory
+### 8.2 Create the sequencing data directory
 
 The raw sequencing files are not distributed through the GitHub repository.
 
@@ -674,7 +613,7 @@ Do not rename sequencing files without also considering the sample identifiers a
 
 The next pipeline setup guide will explain how to prepare and validate metadata and sequencing inputs for a new study.
 
-### 9.3 Confirm the working directory
+### 8.3 Confirm the working directory
 
 Run:
 
@@ -694,7 +633,7 @@ Keep this path available for the next step.
 
 ---
 
-## 10. Initialize the pipeline configuration
+## 9. Initialize the pipeline configuration
 
 The main configuration file is:
 
@@ -704,7 +643,7 @@ config/config.yml
 
 It defines the project directory, input data location, metadata file, marker-specific settings, and control sample identifiers.
 
-### 10.1 Set the project root
+### 9.1 Set the project root
 
 Open the configuration file:
 
@@ -742,7 +681,7 @@ Verify the setting:
 grep '^base_dir:' config/config.yml
 ```
 
-### 10.2 Understand the experiment configuration
+### 9.2 Understand the experiment configuration
 
 The second configuration file is:
 
@@ -767,17 +706,17 @@ Dataset-specific adjustments and custom experimental designs are covered in the 
 
 ---
 
-## 11. Open Windows PowerShell and launch Ubuntu
+## 10. Open Windows PowerShell and launch Ubuntu
 
 Once the software and project files are installed, the normal startup procedure is straightforward.
 
-### 11.1 Open PowerShell
+### 10.1 Open PowerShell
 
 1. Open the Windows Start menu.
 2. Search for **Windows PowerShell**.
 3. Open PowerShell normally; administrator privileges are not required for routine workflow execution.
 
-### 11.2 Start Ubuntu
+### 10.2 Start Ubuntu
 
 From PowerShell, enter:
 
@@ -787,7 +726,7 @@ wsl -d Ubuntu-24.04
 
 The terminal should switch into the Ubuntu Linux environment.
 
-### 11.3 Navigate to the project
+### 10.3 Navigate to the project
 
 Use the Linux path established earlier.
 
@@ -803,7 +742,7 @@ Confirm:
 pwd
 ```
 
-### 11.4 Activate the Snakemake environment
+### 10.4 Activate the Snakemake environment
 
 ```bash
 conda activate snakemake
@@ -821,11 +760,11 @@ Do not activate the QIIME 2 environment as a replacement for the Snakemake envir
 
 ---
 
-## 12. Verify the installation before running the workflow
+## 11. Verify the installation before running the workflow
 
 Perform these checks before attempting a complete pipeline run.
 
-### 12.1 Verify the project files
+### 11.1 Verify the project files
 
 ```bash
 ls
@@ -843,7 +782,7 @@ data
 
 The `data` directory should contain your sequencing files.
 
-### 12.2 Verify the QIIME 2 environment
+### 11.2 Verify the QIIME 2 environment
 
 ```bash
 conda run -n rachis-qiime2-2026.4 qiime info
@@ -851,7 +790,7 @@ conda run -n rachis-qiime2-2026.4 qiime info
 
 This confirms that Snakemake will be able to invoke the configured QIIME 2 environment.
 
-### 12.3 Verify BLAST
+### 11.3 Verify BLAST
 
 ```bash
 blastn -version
@@ -859,7 +798,7 @@ blastn -version
 
 The command should return the installed BLAST+ version.
 
-### 12.4 Verify Snakemake
+### 11.4 Verify Snakemake
 
 ```bash
 snakemake --version
@@ -871,7 +810,7 @@ The expected version for the tested environment is:
 9.27.1
 ```
 
-### 12.5 Verify the project configuration
+### 11.5 Verify the project configuration
 
 ```bash
 grep -E '^(base_dir|fastq_subdir|metadata|experiments_config|threads):' \
@@ -887,7 +826,7 @@ Confirm that:
 
 ---
 
-## 13. Perform the first Snakemake dry run
+## 12. Perform the first Snakemake dry run
 
 A dry run is the recommended first test of the workflow.
 
@@ -918,7 +857,7 @@ The current project includes multiple parameter experiments and downstream evalu
 
 This is expected.
 
-### 13.1 What constitutes a successful dry run?
+### 12.1 What constitutes a successful dry run?
 
 A successful dry run should complete without:
 
@@ -933,7 +872,7 @@ A successful dry run should complete without:
 
 The final output should report the job statistics and conclude without a Snakemake error.
 
-### 13.2 If the dry run succeeds
+### 12.2 If the dry run succeeds
 
 The software environment and workflow initialization are ready for the next stage.
 
@@ -953,11 +892,11 @@ The next guide will cover:
 
 ---
 
-## 14. Troubleshooting
+## 13. Troubleshooting
 
 This section describes common installation and environment problems encountered when running Linux-based bioinformatics software through Windows.
 
-### 14.1 PowerShell cannot find WSL
+### 13.1 PowerShell cannot find WSL
 
 **Possible message:**
 
@@ -992,7 +931,7 @@ Restart Windows and verify:
 wsl --status
 ```
 
-### 14.2 Ubuntu opens but Conda is not recognized
+### 13.2 Ubuntu opens but Conda is not recognized
 
 **Possible message:**
 
@@ -1028,7 +967,7 @@ Verify:
 conda --version
 ```
 
-### 14.3 Conda activation does not work
+### 13.3 Conda activation does not work
 
 **Possible message:**
 
@@ -1054,67 +993,8 @@ Then activate:
 conda activate snakemake
 ```
 
-### 14.4 Docker commands are unavailable inside Ubuntu
 
-**Possible message:**
-
-```text
-docker: command not found
-```
-
-**Potential causes:**
-
-- Docker Desktop is not running.
-- WSL integration is disabled for Ubuntu.
-- Docker Desktop is configured to use a different backend.
-- WSL was running before Docker Desktop was installed or updated.
-
-**Suggested steps:**
-
-1. Open Docker Desktop in Windows.
-2. Confirm that the engine is running.
-3. Open Settings → General.
-4. Confirm that the WSL2 backend is enabled.
-5. Open Settings → Resources → WSL Integration.
-6. Enable the Ubuntu distribution.
-
-From PowerShell, restart WSL:
-
-```powershell
-wsl --shutdown
-```
-
-Reopen Ubuntu and test:
-
-```bash
-docker version
-```
-
-### 14.5 Docker Desktop reports that WSL is outdated
-
-Update WSL from PowerShell:
-
-```powershell
-wsl --update
-```
-
-Then:
-
-```powershell
-wsl --shutdown
-```
-
-Restart Docker Desktop.
-
-Verify:
-
-```powershell
-wsl --status
-```
-
-Docker Desktop requires a sufficiently recent WSL2 installation. Consult the current Docker Desktop requirements if the problem persists.
-
-### 14.6 Conda cannot solve the QIIME 2 environment
+### 13.6 Conda cannot solve the QIIME 2 environment
 
 **Possible symptoms:**
 
@@ -1147,7 +1027,7 @@ Verify the environment URL and retry the installation command.
 
 Avoid installing unrelated packages into the QIIME 2 environment. QIIME 2 has a large, interdependent set of scientific dependencies, and manually changing them can introduce compatibility problems.
 
-### 14.7 Snakemake reports that the QIIME 2 environment does not exist
+### 13.7 Snakemake reports that the QIIME 2 environment does not exist
 
 **Possible message:**
 
@@ -1172,7 +1052,7 @@ If it is missing, create it using the installation command in Section 6.
 
 Do not substitute an older environment such as `qiime2-amplicon-2025.4` without updating and testing the workflow configuration.
 
-### 14.8 Snakemake reports that BLAST is unavailable
+### 13.8 Snakemake reports that BLAST is unavailable
 
 **Possible message:**
 
@@ -1205,7 +1085,7 @@ conda install -n snakemake \
 
 The current BLAST rules call `blastn` directly, so the executable must be available in the environment used to launch Snakemake.
 
-### 14.9 Snakemake reports that no FASTQ files were found
+### 13.9 Snakemake reports that no FASTQ files were found
 
 **Possible message:**
 
@@ -1243,7 +1123,7 @@ Also confirm that the `fastq_subdir` setting in `config/config.yml` is:
 fastq_subdir: data
 ```
 
-### 14.10 Snakemake reports that a paired reverse read is missing
+### 13.10 Snakemake reports that a paired reverse read is missing
 
 The workflow expects matching forward and reverse files.
 
@@ -1261,7 +1141,7 @@ Check:
 - The read suffixes are correct.
 - File extensions are not accidentally duplicated, such as `.fastq.gz.gz`.
 
-### 14.11 The workflow cannot find the metadata file
+### 13.11 The workflow cannot find the metadata file
 
 Check:
 
@@ -1283,7 +1163,7 @@ metadata: resources/metadata.tsv
 
 The metadata file must be located relative to the configured project root.
 
-### 14.12 WSL performance is slow
+### 13.12 WSL performance is slow
 
 For large sequencing datasets, file location can significantly affect performance.
 
@@ -1303,7 +1183,7 @@ The initial dry run can use:
 
 The appropriate number of cores for actual sequence processing depends on the computer's available CPU and memory resources.
 
-### 14.13 WSL or Docker becomes unresponsive
+### 13.13 WSL or Docker becomes unresponsive
 
 If WSL or Docker Desktop stops responding:
 
@@ -1327,7 +1207,7 @@ conda env list
 
 Do not delete the WSL distribution or Conda environments as an initial troubleshooting step. These actions can remove installed software and locally stored project data.
 
-### 14.14 Snakemake reports an error during the dry run
+### 13.14 Snakemake reports an error during the dry run
 
 A dry-run error usually indicates a problem with configuration, input files, workflow paths, or missing dependencies.
 
@@ -1368,9 +1248,9 @@ Do not delete results or modify configuration parameters simply to suppress an e
 
 ---
 
-## 15. Glossary
+## 14. Glossary
 
-### 15.1 Software and workflow terminology
+### 14.1 Software and workflow terminology
 
 **Conda**  
 A package and environment manager used to install software and maintain separate computational environments.
@@ -1464,7 +1344,7 @@ The process of converting external sequencing data, such as FASTQ files, into QI
 **QIIME 2 export**  
 The process of extracting data from QIIME 2 artifacts into external formats for downstream processing or analysis.
 
-### 15.3 Metabarcoding and molecular ecology terminology
+### 14.3 Metabarcoding and molecular ecology terminology
 
 **Environmental DNA (eDNA)**  
 Genetic material collected from environmental samples, such as water, sediment, or soil, rather than directly from an organism.
@@ -1555,7 +1435,7 @@ The degree to which the reference database represents the organisms or taxa that
 
 ---
 
-## 16. Completion checklist
+## 15. Completion checklist
 
 Before proceeding to the pipeline execution guide, confirm that the following items are complete.
 
@@ -1581,7 +1461,7 @@ Once these checks are complete, the computer is prepared for the next stage: val
 
 ---
 
-## 17. Official software references
+## 16. Official software references
 
 - **QIIME 2 installation:** https://library.qiime2.org/quickstart/qiime2
 - **QIIME 2 documentation:** https://docs.qiime2.org/
