@@ -76,6 +76,40 @@ GeoTIFFs should use a consistent projected coordinate reference system, spatial 
 ## 2. Notebook 1: Biodiversity and Distance Predictors
 
 **Notebook:** `biodiversity_distance_predictors.ipynb`
+### 2.0 Required external dataset: Minnesota boater movement model
+
+The biodiversity and distance predictor workflow requires the Minnesota boater movement model dataset used to characterize watercraft movement and connectivity among waterbodies. This dataset is associated with the Minnesota Aquatic Invasive Species Research Center (MAISRC) and the research supporting the AIS Explorer platform.
+
+**The dataset must be downloaded manually before running the notebook.**
+
+Download the dataset archive from the University of Minnesota repository:
+
+[Download the Minnesota boater movement model dataset (ZIP)](https://conservancy.umn.edu/bitstreams/96c81504-00ff-482d-b21e-72fa4320d110/download)
+
+After downloading:
+
+1. Extract the ZIP archive.
+2. Locate the `boat_dict_all` directory containing the boat movement dictionary files.
+3. Place the complete `boat_dict_all` directory inside the project's `resources` directory.
+4. Verify that the directory contains the required files, named `boat_dict0.txt` through `boat_dict19.txt`.
+
+The expected directory structure is:
+
+```text
+resources/
+└── boat_dict_all/
+    ├── boat_dict0.txt
+    ├── boat_dict1.txt
+    ├── boat_dict2.txt
+    ├── ...
+    └── boat_dict19.txt
+```
+
+The notebook accesses these files using the configured `resources_path` and loads the appropriate dictionary file during processing.
+
+**Important:** The `boat_dict_all` directory is not included in this GitHub repository because of its size. Users must download the dataset independently from the University of Minnesota repository. Keep the extracted files locally; do not commit them to the project repository.
+
+This external dataset supports the watercraft movement and accessibility components of the biodiversity and distance predictor workflow.
 
 ### 2.1 Purpose
 
