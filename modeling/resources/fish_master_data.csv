@@ -1,0 +1,129 @@
+﻿SpeciesCode,CommonName,ScientificName,Family,TrophicLevel,FeedingGuild,PrimaryDiet,Trophic_Role,FunctionalGroup,GameFish,Native,Habitat
+AME,American Eel,Anguilla rostrata,Anguillidae,3.66,Benthic forager,Fish & macroinvertebrates,Tertiary consumer,Eel,1,1,Benthic
+ATS,Atlantic Salmon,Salmo salar,Salmonidae,4.54,Pursuit predator,Fish,Tertiary consumer,Salmonid,1,0,Pelagic
+BDD,Banded Darter,Etheostoma zonale,Percidae,2.5,Benthic forager,Macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+BKF,Banded Killifish,Fundulus diaphanus,Fundulidae,3.09,Generalist forager,Macroinvertebrates,Secondary consumer,Killifish,0,1,Littoral
+BIB,Bigmouth Buffalo,Ictiobus cyprinellus,Catostomidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Buffalo,0,1,Pelagic
+BMS,Bigmouth Shiner,Notropis dorsalis,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Pelagic
+BLB,Black Bullhead,Ameiurus melas,Ictaluridae,3.75,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Bullhead,1,1,Benthic
+BLC,Black Crappie,Pomoxis nigromaculatus,Centrarchidae,4.05,Pursuit predator,Fish,Tertiary consumer,Crappie,1,1,Littoral
+BRH,Black Redhorse,Moxostoma duquesnei,Catostomidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+BCS,Blackchin Shiner,Miniellus heterodon,Leuciscidae,3,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Shiner,0,1,Littoral
+BND,Blacknose Dace,Rhinichthys atratulus,Percidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+BNS,Blacknose Shiner,Notropis heterolepis,Leuciscidae,4.5,Generalist forager,Plankton,Primary consumer,Shiner,0,1,Littoral
+BSD,Blackside Darter,Percina maculata,Percidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+BLS,Blue Sucker,Cycleptus elongatus,Catostomidae,3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+BLG,Bluegill,Lepomis macrochirus,Centrarchidae,3.19,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Sunfish,0,1,Littoral
+BNM,Bluntnose Minnow,Pimephales notatus,Leuciscidae,3.07,Benthic forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+BOF,Bowfin,Amia calva,Amiidae,3.3,Ambush predator,Fish & macroinvertebrates,Tertiary consumer,Bowfin,1,1,Littoral
+BRM,Brassy Minnow,Hybognathus hankinsoni,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+BKS,Brook Silverside,Labidesthes sicculus,Atherinopsidae,3.02,Pursuit predator,Fish & macroinvertebrates,Secondary consumer,Silverside,0,1,Pelagic
+BST,Brook Stickleback,Culaea inconstans,Gasterosteidae,3.09,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Stickleback,0,1,Littoral
+BKT,Brook Trout,Salvelinus fontinalis,Salmonidae,3.16,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Salmonid,1,0,Generalist
+BRB,Brown Bullhead,Ameiurus nebulosus,Ictaluridae,3.43,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Bullhead,1,1,Benthic
+BNT,Brown Trout,Salmo trutta,Salmonidae,3.36,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Salmonid,1,0,Generalist
+BHM,Bullhead Minnow,Pimephales vigilax,Leuciscidae,2.5,Benthic forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+BUB,Burbot,Lota lota,Lotidae,4.19,Ambush predator,Fish & macroinvertebrates,Tertiary consumer,Burbot,1,1,Benthic
+CNM,Central Mudminnow,Umbra limi,Umbridae,3.17,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Mudminnow,0,1,Littoral
+CSR,Central Stoneroller,Campostoma anomalum,Leuciscidae,2,Benthic forager,Plants or algae,Primary consumer,Minnow,0,1,Littoral
+CCF,Channel Catfish,Ictalurus punctatus,Ictaluridae,4.02,Benthic forager,Fish & macroinvertebrates,Tertiary consumer,Catfish,0,1,Benthic
+CHL,Chestnut Lamprey,Ichthyomyzon castaneus,Petromyzontidae ,3.3,Parasite,Blood,Parasite,Lamprey,0,1,Benthic
+CIS,Cisco,Coregonus artedi,Salmonidae,3.3,Pursuit predator,Plankton,Primary consumer,Cisco,0,1,Pelagic
+COS,Coho Salmon,Oncorhynchus kisutch,Salmonidae,4.22,Pursuit predator,Fish,Tertiary consumer,Salmonid,1,0,Pelagic
+CAP,Common Carp,Cyprinus carpio,Cyprinidae,2.95,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Carp,0,0,Littoral
+CSH,Common Shiner,Luxilus cornutus,Leuciscidae,2.44,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Littoral
+CRC,Creek Chub,Semotilus atromaculatus,Leuciscidae,3.85,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Chub,0,1,Generalist
+CMS,Creek Chubsucker,Erimyzon oblongus,Catostomidae,3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Littoral
+DAR,Darter Species,Etheostomatinae,Percidae,2.5,Benthic forager,Macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+DWS,Deepwater Sculpin,Myoxocephalus thompsonii,Cottidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sculpin,0,1,Benthic
+EMS,Emerald Shiner,Notropis atherinoides,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Pelagic
+FTD,Fantail Darter,Etheostoma flabellare,Percidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+FHM,Fathead Minnow,Pimephales promelas,Leuciscidae,2.39,Generalist forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+FND,Finescale Dace,Phoxinus neogaeus,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+FCF,Flathead Catfish,Pylodictis olivaris,Ictaluridae,4.13,Ambush predator,Fish,Tertiary consumer,Catfish,1,1,Benthic
+FRD,Freshwater Drum,Aplodinotus grunniens,Sciaenidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Drum,0,1,Benthic
+GIS,Gizzard Shad,Dorosoma cepedianum,Clupeidae,2.1,Filter feeder,Plankton,Primary consumer,Herring,0,1,Pelagic
+GLR,Golden Redhorse,Moxostoma erythrurum,Catostomidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+GOS,Golden Shiner,Notemigonus crysoleucas,Leuciscidae,2.63,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Littoral
+GOE,Goldeye,Hiodon alosoides,Hiodontidae,2.98,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Herring,0,1,Pelagic
+GRR,Greater Redhorse,Moxostoma valenciennesi,Catostomidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+GSF,Green Sunfish,Lepomis cyanellus,Centrarchidae,3.3,Generalist forager,Fish & macroinvertebrates,Tertiary consumer,Sunfish,1,1,Littoral
+HFS,Highfin Carpsucker,Carpiodes velifer,Centrarchidae,3.3,Benthic forager,Plants or algae,Primary consumer,Sucker,0,1,Benthic
+HHC,Hornyhead Chub,Nocomis biguttatus,Leuciscidae,3.3,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Chub,0,1,Generalist
+HCR,Hybrid Crappie,Pomoxis hybrid,Centrarchidae,3.3,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Crappie,1,1,Littoral
+HSF,Hybrid Sunfish,Lepomis hybrid,Centrarchidae,3.3,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Sunfish,1,1,Littoral
+IOD,Iowa Darter,Etheostoma exile,Percidae,3.52,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+JND,Johnny Darter,Etheostoma nigrum,Percidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+LKC,Lake Chub,Couesius plumbeus,Leuciscidae,3.3,Generalist forager,Macroinvertebrates,Secondary consumer,Chub,0,1,Benthic
+LKS,Lake Sturgeon,Acipenser fulvescens,Acipenseridae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sturgeon,1,1,Benthic
+LAT,Lake Trout,Salvelinus namaycush,Salmonidae,4.48,Pursuit predator,Fish,Tertiary consumer,Salmonid,1,0,Pelagic
+LKW,Lake Whitefish,Coregonus clupeaformis,Salmonidae,3.13,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Whitefish,0,1,Pelagic
+LMB,Largemouth Bass,Micropterus salmoides,Centrarchidae,3.86,Ambush predator,Fish & macroinvertebrates,Tertiary consumer,Bass,1,1,Littoral
+LED,Least Darter,Etheostoma microperca,Percidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Littoral
+LGP,Logperch,Percina caprodes,Percidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+LES,Longear Sunfish,Lepomis megalotis,Centrarchidae,3.3,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Sunfish,1,1,Littoral
+LND,Longnose Dace,Rhinichthys cataractae,Leuciscidae,3.3,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Minnow,0,1,Benthic
+LNG,Longnose Gar,Lepisosteus osseus,Lepisosteidae,3.3,Ambush predator,Fish & macroinvertebrates,Tertiary consumer,Gar,0,1,Littoral
+LNS,Longnose Sucker,Catostomus catostomus,Catostomidae,2.59,Benthic forager,Plants or algae,Primary consumer,Sucker,0,1,Benthic
+MMS,Mimic Shiner,Menidia audens,Atherinopsidae,3.3,Generalist forager,Macroinvertebrates,Secondary consumer,Shiner,0,1,Pelagic
+MOE,Mooneye,Hiodon tergisus,Hiodontidae,3.3,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Herring,0,1,Pelagic
+MTS,Mottled Sculpin,Cottus bairdii,Cottidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Sculpin,0,1,Benthic
+MDD,Mud Darter,Etheostoma asprigene,Percidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+MUE,Muskellunge,Esox masquinongy,Esocidae,4.5,Ambush predator,Fish,Apex predator,Pike,1,1,Littoral
+NST,Ninespine Stickleback,Pungitius pungitius,Gasterosteidae,3.32,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Stickleback,0,1,Littoral
+NHS,Northern Hogsucker,Hypentelium nigricans,Catostomidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+NOP,Northern Pike,Esox lucius,Esocidae,4.45,Ambush predator,Fish,Apex predator,Pike,1,1,Littoral
+NRD,Northern Redbelly Dace,Chrosomus eos,Leuciscidae,2.46,Generalist forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+OSS,Orangespotted Sunfish,Lepomis humilis,Centrarchidae,3.3,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Sunfish,0,1,Littoral
+PAH,Paddlefish,Polyodon spathula,Polyodontidae,3.1,Filter feeder,Plankton,Primary consumer,Paddlefish,1,1,Pelagic
+PLS,Pallid Shiner,Notropis amnis,Leuciscidae,2.5,Generalist forager,Macroinvertebrates,Secondary consumer,Shiner,0,1,Pelagic
+PRD,Pearl Dace,Margariscus nachtriebi,Leuciscidae,2.5,Generalist forager,Plankton,Primary consumer,Minnow,0,1,Littoral
+PGM,Pugnose Minnow,Opsopoeodus emiliae,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Minnow,0,1,Littoral
+PGS,Pugnose Shiner,Notropis anogenus,Leuciscidae,2.5,Generalist forager,Plankton,Primary consumer,Shiner,0,1,Littoral
+PMK,Pumpkinseed,Lepomis gibbosus,Centrarchidae,3.15,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Sunfish,0,1,Littoral
+QBS,Quillback,Carpiodes cyprinus,Catostomidae,2.5,Benthic forager,Plants & invertebrates,Primary consumer,Sucker,0,1,Benthic
+RBD,Rainbow Darter,Etheostoma caeruleum,Percidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+RBS,Rainbow Smelt,Osmerus mordax,Osmeridae,3,Pursuit predator,Fish & macroinvertebrates,Secondary consumer,Smelt,0,0,Pelagic
+RBT,Rainbow Trout,Oncorhynchus mykiss,Salmonidae,4.08,Pursuit predator,Fish,Tertiary consumer,Salmonid,1,0,Generalist
+RDS,Red Shiner,Cyprinella lutrensis,Leuciscidae,2.5,Generalist forager,Macroinvertebrates,Secondary consumer,Shiner,0,1,Littoral
+RCS,River Carpsucker,Carpiodes carpio,Catostomidae,2.1,Benthic forager,Plants & invertebrates,Primary consumer,Sucker,0,1,Benthic
+RVD,River Darter,Percina shumardi,Percidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+RRH,River Redhorse,Moxostoma carinatum,Catostomidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+RVS,River Shiner,Notropis blennius,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Pelagic
+RKB,Rock Bass,Ambloplites rupestris,Centrarchidae,3.38,Ambush predator,Fish & macroinvertebrates,Tertiary consumer,Bass,1,1,Littoral
+RFS,Rosyface Shiner,Notropis rubellus,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Pelagic
+SDS,Sand Shiner,Notropis stramineus,Leuciscidae,2.5,Generalist forager,Macroinvertebrates,Secondary consumer,Shiner,0,1,Pelagic
+SAR,Sauger,Sander canadensis,Percidae,3.3,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Perch,1,1,Benthic
+WAS,Saugeye,Sander canadensis_ vitreus,Percidae,4.3,Pursuit predator,Fish,Tertiary consumer,Perch,1,1,Benthic
+SHR,Shorthead Redhorse,Moxostoma macrolepidotum,Catostomidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+SJC,Shortjaw Cisco,Coregonus zenithicus,Salmonidae,3.3,Pursuit predator,Macroinvertebrates,Secondary consumer,Cisco,0,1,Pelagic
+SNG,Shortnose Gar,Lepisosteus platostomus,Lepisosteidae,3.3,Ambush predator,Fish,Apex predator,Gar,0,1,Littoral
+SLS,Shovelnose Sturgeon,Scaphirhynchus platorynchus,Acipenseridae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Sturgeon,1,1,Benthic
+SLC,Silver Chub,Macrhybopsis storeriana,Leuciscidae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Chub,0,1,Benthic
+SIL,Silver Lamprey,Ichthyomyzon unicuspis,Petromyzontidae ,3.3,Parasite,Blood,Parasite,Lamprey,0,1,Benthic
+SLR,Silver Redhorse,Moxostoma anisurum,Catostomidae,3,Benthic forager,Macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+SLM,Silvery Minnow,Hybognathus nuchalis,Leuciscidae,2.75,Generalist forager,Plants or algae,Primary consumer,Minnow,0,1,Pelagic
+SKJ,Skipjack Herring,Alosa chrysochloris,Clupeidae,3.3,Pursuit predator,Fish & macroinvertebrates,Secondary consumer,Herring,0,1,Pelagic
+SHD,Slenderhead Darter,Percina phoxocephala,Percidae,3,Benthic forager,Macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+SMS,Slimy Sculpin,Cottus cognatus,Cottidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Sculpin,0,1,Benthic
+SMB,Smallmouth Bass,Micropterus dolomieu,Centrarchidae,3.18,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Bass,1,1,Littoral
+SAB,Smallmouth Buffalo,Ictiobus bubalus,Catostomidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Buffalo,0,1,Pelagic
+SPT,Splake,Salmo fontinalis_namaycush,Salmonidae,4,Pursuit predator,Fish,Tertiary consumer,Salmonid,1,0,Pelagic
+SFS,Spotfin Shiner,Cyprinella spiloptera,Leuciscidae,3.08,Generalist forager,Fish & macroinvertebrates,Secondary consumer,Shiner,0,1,Pelagic
+SPO,Spottail Shiner,Notropis hudsonius,Leuciscidae,2.66,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Pelagic
+SPS,Spotted Sucker,Minytrema melanops,Catostomidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+STC,Stonecat,Noturus flavus,Ictaluridae,3.3,Benthic forager,Macroinvertebrates,Secondary consumer,Catfish,1,1,Benthic
+TPM,Tadpole Madtom,Noturus gyrinus,Ictaluridae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Catfish,1,1,Benthic
+TME,Tiger Muskellunge,Esox lucius_masquinongy,Esocidae,4.45,Ambush predator,Fish,Apex predator,Pike,1,1,Littoral
+TRP,Trout-Prech,Percopsis omiscomaycus,Percopsidae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Perch,0,1,Generalist
+TLC,Tullibee (Cisco),Coregonus artedi,Salmonidae,3.3,Pursuit predator,Plankton,Primary consumer,Cisco,0,1,Pelagic
+WAE,Walleye,Sander vitreus,Percidae,4.31,Pursuit predator,Fish,Tertiary consumer,Perch,1,1,Generalist
+WAM,Warmouth,Lepomis gulosus,Centrarchidae,3.3,Ambush predator,Fish & macroinvertebrates,Tertiary consumer,Sunfish,1,1,Littoral
+WDS,Weed Shiner,Notropis texanus,Leuciscidae,2.5,Generalist forager,Plants & invertebrates,Primary consumer,Shiner,0,1,Littoral
+WSD,Western Sand Darter,Ammocrypta clara,Percidae,3,Benthic forager,Macroinvertebrates,Secondary consumer,Darter,0,1,Benthic
+WHB,White Bass,Morone chrysops,Moronidae,3.3,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Bass,1,1,Pelagic
+WHC,White Crappie,Pomoxis annularis,Centrarchidae,4.32,Pursuit predator,Fish,Tertiary consumer,Crappie,1,1,Littoral
+WTS,White Sucker,Catostomus commersonii,Catostomidae,2.82,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Sucker,0,1,Benthic
+YLB,Yellow Bass,Morone mississippiensis,Moronidae,3.3,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Bass,1,1,Pelagic
+YEB,Yellow Bullhead,Ameiurus natalis,Ictaluridae,3.3,Benthic forager,Fish & macroinvertebrates,Secondary consumer,Bullhead,1,1,Benthic
+YEP,Yellow Perch,Perca flavescens,Percidae,3.7,Pursuit predator,Fish & macroinvertebrates,Tertiary consumer,Perch,1,1,Littoral

@@ -1,0 +1,220 @@
+Species,GrowthForm,Structural Role,Habitat Zone,Plant_Invasion_Mechanism,Detection_Class,Native
+chara,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Moderate,1
+Chara canescens,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Moderate,1
+Chara globularis,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Moderate,1
+characeae,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Moderate,1
+drepanocladus,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Cryptic,1
+Drepanocladus aduncus,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Cryptic,1
+Fontinalis antipyretica,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Difficult,1
+Fontinalis sullivantii,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Difficult,1
+Lychnothamnus barbatus,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Moderate,1
+riccia,Submerged non-vascular,Bottom mat,Benthic,Surface Coverage,Cryptic,1
+Riccia fluitans,Submerged non-vascular,Bottom mat,Benthic,Surface Coverage,Cryptic,1
+Scorpidium scorpioides,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Cryptic,1
+Tolypella intricata,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Difficult,1
+Brasenia schreberi,Floating-leaved,Floating canopy,Pelagic,Canopy Formation,Moderate,1
+Menyanthes trifoliata,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Nelumbo lutea,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+nuphar,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+Nuphar advena,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+Nuphar microphylla,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+Nuphar variegata,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+nymphaea,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+Nymphaea odorata,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+Nymphaea tuberosa,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+nymphaeaceae,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Very Easy,1
+persicaria,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Persicaria amphibia,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Polygonum amphibium,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Potamogeton natans,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Potamogeton nodosus,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+sparganium (floating),Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Sparganium angustifolium,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Sparganium fluctuans,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+Sparganium natans,Floating-leaved,Floating canopy,Littoral,Canopy Formation,Easy,1
+lemna,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Lemna minor,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Lemna trisulca,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Lemna turionifera,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Ricciocarpos natans,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Spirodela polyrhiza,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+utricularia,Free-floating,Floating mat,Pelagic,Resource Acquisition Specialist,Difficult,1
+Utricularia gibba,Free-floating,Floating mat,Pelagic,Resource Acquisition Specialist,Difficult,1
+Utricularia intermedia,Free-floating,Floating mat,Pelagic,Resource Acquisition Specialist,Difficult,1
+Utricularia macrorhiza,Free-floating,Floating mat,Pelagic,Resource Acquisition Specialist,Difficult,1
+Utricularia minor,Free-floating,Floating mat,Pelagic,Resource Acquisition Specialist,Difficult,1
+Utricularia vulgaris,Free-floating,Floating mat,Pelagic,Resource Acquisition Specialist,Difficult,1
+wolffia,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Wolffia borealis,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+Wolffia columbiana,Free-floating,Floating mat,Pelagic,Surface Coverage,Moderate,1
+bidens,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Bidens beckii,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+ceratophyllum,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Ceratophyllum demersum,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+elodea,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Elodea canadensis,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Elodea nuttallii,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,0
+Heteranthera dubia,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+myriophyllum,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Myriophyllum alterniflorum,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Myriophyllum exalbescens,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Myriophyllum farwellii,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Myriophyllum sibiricum,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Moderate,1
+Myriophyllum spicatum,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Moderate,0
+Myriophyllum tenellum,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Myriophyllum verticillatum,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+najas,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Najas flexilis,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Najas guadalupensis,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Najas minor,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,0
+potamogeton,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+potamogeton (broad),Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+potamogeton (narrow),Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Potamogeton alpinus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton amplifolius,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Potamogeton crispus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,0
+Potamogeton epihydrus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton foliosus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton friesii,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton gramineus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton hillii,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton illinoensis,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Potamogeton obtusifolius,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton praelongus,Submerged vascular,Macrophyte bed,Littoral,Canopy Formation,Moderate,1
+Potamogeton pusillus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton richardsonii,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton robbinsii,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton spirillus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton strictifolius,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton vaseyi,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Potamogeton zosteriformis,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+ranunculus,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Ranunculus aquatilis,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Ranunculus longirostris,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+stuckenia,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Stuckenia filiformis,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Stuckenia pectinata,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Vallisneria americana,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+Zannichellia palustris,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
+elatine,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+Elatine minima,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+Eriocaulon aquaticum,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+isoetes,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+Isoetes echinospora,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+Littorella uniflora,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+Lobelia dortmanna,Isoetid,Rosette-forming,Benthic,Space Occupation,Difficult,1
+acorus,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Acorus americanus,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+alisma,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Alisma triviale,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Andromeda glaucophylla,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Andromeda polifolia,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Asclepias incarnata,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Betula pumila,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Bolboschoenus fluviatilis,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Bolboschoenus maritimus,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Boltonia asteroides,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Calamagrostis canadensis,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Calla palustris,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Caltha palustris,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+carex,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Carex aquatilis,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Carex comosa,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Carex lacustris,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Carex pellita,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Carex scoparia,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Chamaedaphne calyculata,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+cicuta,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Cicuta maculata,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Dulichium arundinaceum,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+eleocharis,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Eleocharis acicularis,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Eleocharis erythropoda,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Eleocharis palustris,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Eleocharis smallii,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+equisetum,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Equisetum fluviatile,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Eupatorium dubium,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Eupatorium maculatum,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Eupatorium perfoliatum,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Glyceria borealis,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Hippuris vulgaris,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+hypericum,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Hypericum ellipticum,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+impatiens,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Impatiens capensis,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+iris,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Iris versicolor,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Iris virginica,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+juncus,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Juncus arcticus,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Juncus canadensis,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Juncus effusus,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Juncus pelocarpus,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Ledum groenlandicum,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Leersia oryzoides,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Lycopus americanus,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+lysimachia,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Lysimachia terrestris,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Myrica gale,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Nasturtium officinale,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,0
+Persicaria lapathifolia,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Pontederia cordata,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Potentilla palustris,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Ranunculus flabellaris,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Ranunculus flammula,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Rumex orbiculatus,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+sagittaria,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sagittaria cristata,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sagittaria cuneata,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sagittaria graminea,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sagittaria latifolia,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Sagittaria rigida,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+schoenoplectus,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Schoenoplectus acutus,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Schoenoplectus americanus,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Schoenoplectus pungens,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Schoenoplectus subterminalis,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Moderate,1
+Schoenoplectus tabernaemontani,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Schoenoplectus x oblongus,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+scirpus,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Scirpus atrovirens,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Scirpus cyperinus,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,1
+Scirpus validus,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Scolochloa festucacea,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+scutellaria,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Scutellaria lateriflora,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sium suave,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+sparganium (emergent),Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sparganium americanum,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sparganium emersum,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+Sparganium eurycarpum,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+sphagnum,Emergent broadleaf,Vertical Canopy,Riparian,Substrate Engineering,Easy,1
+Sphagnum magellanicum,Emergent broadleaf,Vertical Canopy,Riparian,Substrate Engineering,Easy,1
+Triadenum fraseri,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+typha,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Typha angustifolia,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,0
+Typha glauca,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,0
+Typha latifolia,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Veronica americana,Emergent broadleaf,Vertical Canopy,Littoral,Shoreline Modification,Easy,1
+zizania,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+Zizania palustris,Emergent graminoid,Vertical Canopy,Littoral,Shoreline Modification,Very Easy,1
+alnus,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Asteraceae,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Moderate,1
+Butomus umbellatus,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,0
+callitriche,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Moderate,1
+cyperaceae,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+eragrostis,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Moderate,1
+eutrochium,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+lamiaceae,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Moderate,1
+Lythrum salicaria,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Easy,0
+nitella,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Difficult,1
+Nitellopsis obtusa,Submerged non-vascular,Bottom mat,Benthic,Substrate Engineering,Moderate,0
+Phalaris arundinacea,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+Phragmites australis,Emergent graminoid,Vertical Canopy,Littoral,Space Occupation,Easy,0
+poaceae,Emergent graminoid,Vertical Canopy,Riparian,Shoreline Modification,Moderate,1
+salix,Woody,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+solidago,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Easy,1
+sparganium,Emergent broadleaf,Vertical Canopy,Littoral,Space Occupation,Moderate,1
+verbena,Emergent broadleaf,Vertical Canopy,Riparian,Shoreline Modification,Moderate,1
+zosterella,Submerged vascular,Macrophyte bed,Littoral,Space Occupation,Difficult,1
