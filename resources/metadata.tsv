@@ -1,0 +1,26 @@
+SampleID	Sample name	sample_type	Filter type	Sampler type	Sample direction	site	Lattitude	Longitude	Collection date
+1-MO1	MO.1.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	NA	"Big Piney River, MO"	37.812823	-92.073265	6/30/2021
+2-SPD1	SP.D.1.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	downstream sample	"Spring Creek, GA"	31.17378	84.74532	6/30/2021
+3-SPU1A	SP.U.1A.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	upstream sample	"Spring Creek, GA"	31.17405	84.74535	6/30/2021
+4-SPU1B	SP.U.1B.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	upstream sample	"Spring Creek, GA"	31.17405	84.74535	6/30/2021
+5-FLD1A	FL.D.1A.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	downstream sample	"Flint River, GA"	31.30885	84.33527	6/30/2021
+6-FLD1B	FL.D.1B.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	downstream sample	"Flint River, GA"	31.30885	84.33527	6/30/2021
+7-FLU1	FL.U.1.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	upstream sample	"Flint River, GA"	31.30941	84.3347	6/30/2021
+8-SPD2A	SP.D.2A.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	downstream sample	"Spring Creek, GA"	31.17378	84.74532	6/30/2021
+9-SPD2B	SP.D.2B.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	downstream sample	"Spring Creek, GA"	31.17378	84.74532	6/30/2021
+10-SPU2	SP.U.2.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	upstream sample	"Spring Creek, GA"	31.17405	84.74535	6/30/2021
+11-FLD2	FL.D.2.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	downstream sample	"Flint River, GA"	31.30885	84.33527	6/30/2021
+12-FLU2	FL.U.2.ULTRA	Environmental Sample	Rexeed 25S dead-end hollow fiber ultrafilter	dead-end ultrafilter sample	upstream sample	"Flint River, GA"	31.30941	84.3347	6/30/2021
+13-MONCSR	MO.NC.SR	Blank	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	NA	"Big Piney River, MO"	37.812823	-92.073265	6/30/2021
+14-MOS1SR	MO.S1.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	NA	"Big Piney River, MO"	37.812823	-92.073265	6/30/2021
+15-MOS2SR	MO.S2.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	NA	"Big Piney River, MO"	37.812823	-92.073265	6/30/2021
+16-MOS3SR	MO.S3.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	NA	"Big Piney River, MO"	37.812823	-92.073265	6/30/2021
+17-MOS4SR	MO.S4.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	NA	"Big Piney River, MO"	37.812823	-92.073265	6/30/2021
+18-SPDSR	SP.D.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	downstream sample	"Spring Creek, GA"	31.17378	84.74532	6/30/2021
+19-SPUSR	SP.U.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	upstream sample	"Spring Creek, GA"	31.17405	84.74535	6/30/2021
+20-FLDSR	FL.D.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	downstream sample	"Flint River, GA"	31.30885	84.33527	6/30/2021
+21-FLUSR	FL.U.SR	Environmental Sample	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	upstream sample	"Flint River, GA"	31.30941	84.3347	6/30/2021
+22-GANCSR	GA.NC.SR	Blank	"Smith-Root polyethersulfone (PES) 1.2  m, self-preserving"	Smith-Root filter sample	NA	GA	NA		6/30/2021
+25-MOCK-A	MockA	Mock	NA	NA	NA	UMESC	NA		NA
+26-MOCK-B	MockB	Mock	NA	NA	NA	UMESC	NA		NA
+29-NTC	NTC	NA	NA	NA	NA	UMESC	NA		NA
