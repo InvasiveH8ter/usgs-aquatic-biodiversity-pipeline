@@ -4,17 +4,23 @@
 
 This document describes the predictor-generation workflow used to prepare spatial datasets for aquatic invasive species (AIS) distribution and risk modeling.
 
-Predictor development is organized into three independent notebooks. Each notebook generates a distinct group of environmental, ecological, or accessibility predictors. This modular structure allows each predictor group to be developed, executed, evaluated, and updated independently before the resulting datasets are brought together for model development.
+Predictor development is organized into three independent Python notebooks. Each notebook generates a distinct group of environmental, ecological, or accessibility predictors. This modular structure allows each predictor group to be developed, executed, evaluated, and updated independently before the resulting datasets are integrated for model development.
 
 The three predictor notebooks are:
 
-1. `biodiversity_distance_predictors.ipynb`
-2. `rsd_predictors.ipynb`
+1. `rsd_predictors.ipynb`
+2. `biodiversity_distance_predictors.ipynb`
 3. `water_chemistry_predictors.ipynb`
 
-The notebooks are designed to operate as independent workflows rather than as a single sequential script. They share common conventions for identifying lakes and organizing outputs, which allows their results to be integrated during a later modeling stage.
+Although the notebooks operate independently, the recommended execution order is:
 
-At the current development checkpoint, the biodiversity and distance predictor notebook has been developed through the export of its raster predictor outputs. The remote sensing and water-chemistry notebooks are the next stages of predictor development.
+1. **Remote sensing predictors:** Generate remotely sensed environmental and habitat predictors.
+2. **Biodiversity and distance predictors:** Generate ecological, accessibility, and dispersal-related predictors.
+3. **Water-quality predictors:** Generate water-chemistry predictors from available observations and spatial interpolation.
+
+Following the completion of the three Python workflows, their spatial raster outputs are uploaded to Google Earth Engine (GEE), where they are standardized, combined, and exported as the final predictor image for modeling.
+
+This final integration stage is documented separately in `GEE_INTEGRATION.md`.
 
 ---
 
@@ -24,13 +30,15 @@ At the current development checkpoint, the biodiversity and distance predictor n
 
 Each notebook addresses a different set of potential drivers of AIS establishment, persistence, and spread.
 
-| Notebook | Predictor group | Primary purpose |
-|---|---|---|
-| `biodiversity_distance_predictors.ipynb` | Biodiversity and distance | Characterize ecological communities, lake characteristics, accessibility, and spatial relationships to potential invasion sources |
-| `rsd_predictors.ipynb` | Remote sensing | Generate environmental and habitat predictors from remotely sensed imagery using Google Earth Engine |
-| `water_chemistry_predictors.ipynb` | Water chemistry | Generate lake-level water-chemistry predictors using available observations and spatial interpolation |
+| Recommended order | Notebook | Predictor group | Primary purpose |
+|---|---|---|---|
+| 1 | `rsd_predictors.ipynb` | Remote sensing | Generate environmental and habitat predictors from remotely sensed imagery using Google Earth Engine |
+| 2 | `biodiversity_distance_predictors.ipynb` | Biodiversity and distance | Characterize ecological communities, lake characteristics, accessibility, and spatial relationships to potential invasion sources |
+| 3 | `water_chemistry_predictors.ipynb` | Water quality | Generate lake-level water-chemistry predictors using available observations and spatial interpolation |
 
 Each branch should be independently executable and should retain its own intermediate and final outputs.
+
+The recommended order provides a consistent progression through the predictor-generation workflow, but it does not mean that the notebooks are computationally dependent on one another. Each notebook should use its own required inputs and produce its own outputs.
 
 This separation has several advantages:
 
@@ -38,7 +46,7 @@ This separation has several advantages:
 - Data sources and processing decisions remain traceable to their respective notebooks.
 - Intermediate outputs can be inspected and validated independently.
 - New predictors can be incorporated without restructuring the entire workflow.
-- The final integration stage can focus on validation and merging rather than repeating predictor-generation analyses.
+- The final GEE integration stage can focus on validation, standardization, and combining predictor images rather than repeating predictor-generation analyses.
 
 ### 1.2 Shared data conventions
 
@@ -69,14 +77,62 @@ Missing predictor values should remain missing rather than being automatically r
 
 Some predictors are inherently spatial and are therefore exported as raster datasets rather than only as tabular lake-level values.
 
-GeoTIFFs should use a consistent projected coordinate reference system, spatial extent, pixel resolution, and NoData convention appropriate to the modeling region. These properties will be particularly important when the individual predictor groups are combined for spatial modeling.
+GeoTIFFs should use a consistent projected coordinate reference system, spatial extent, pixel resolution, and NoData convention appropriate to the modeling region. These properties are particularly important when the individual predictor groups are combined in GEE for spatial modeling.
 
 ---
 
-## 2. Notebook 1: Biodiversity and Distance Predictors
+## 2. Notebook 1: Remote Sensing Predictors
+
+**Notebook:** `rsd_predictors.ipynb`
+
+### 2.1 Purpose
+
+The remote sensing notebook generates environmental and habitat predictors using remotely sensed data accessed through the Google Earth Engine (GEE) Python API.
+
+Remote sensing provides spatially consistent information about lake conditions and surrounding environments, including characteristics that may vary seasonally or annually.
+
+The notebook is intended to provide a dedicated workflow for retrieving, processing, summarizing, and exporting remotely sensed predictors.
+
+### 2.2 General workflow
+
+The remote sensing workflow includes the following major stages:
+
+1. Initialize and authenticate the Google Earth Engine Python API.
+2. Load the lake spatial dataset and establish the study-area boundaries.
+3. Identify the appropriate satellite imagery and derived environmental datasets.
+4. Apply spatial, temporal, and quality filters.
+5. Calculate relevant remote sensing indices or environmental measurements.
+6. Summarize the resulting information at the lake level or generate spatial predictor images, as appropriate.
+7. Export the resulting predictor datasets.
+8. Validate lake identifiers, spatial coverage, and missing values.
+
+The notebook should retain its own intermediate datasets and exported outputs so that remote sensing predictors can be regenerated independently.
+
+### 2.3 Output conventions
+
+Lake-level summaries should use `dow_join` and contain one record per lake.
+
+Where a predictor is better represented spatially, the notebook may also export GeoTIFF files using the same general spatial conventions established across the predictor workflow.
+
+The exported remote sensing products will subsequently be uploaded to GEE and incorporated into the final predictor image.
+
+Specific remote sensing datasets, temporal summaries, and predictor variables should be documented alongside their corresponding processing steps in the notebook.
+
+### 2.4 Remote sensing predictor exports
+
+The notebook's final outputs should be retained as independent branch products.
+
+Before proceeding to the next predictor notebook, verify that the expected raster and tabular outputs have been generated and that the exported datasets are available in their designated output directories.
+
+**Next step:** Proceed to the biodiversity and distance predictor notebook.
+
+---
+
+## 3. Notebook 2: Biodiversity and Distance Predictors
 
 **Notebook:** `biodiversity_distance_predictors.ipynb`
-### 2.0 Required external dataset: Minnesota boater movement model
+
+### 3.0 Required external dataset: Minnesota boater movement model
 
 The biodiversity and distance predictor workflow requires the Minnesota boater movement model dataset used to characterize watercraft movement and connectivity among waterbodies. This dataset is associated with the Minnesota Aquatic Invasive Species Research Center (MAISRC) and the research supporting the AIS Explorer platform.
 
@@ -111,7 +167,7 @@ The notebook accesses these files using the configured `resources_path` and load
 
 This external dataset supports the watercraft movement and accessibility components of the biodiversity and distance predictor workflow.
 
-### 2.1 Purpose
+### 3.1 Purpose
 
 The biodiversity and distance notebook develops predictors describing the ecological characteristics of lakes and their potential connectivity to AIS introduction and dispersal pathways.
 
@@ -127,7 +183,7 @@ The general predictor categories include:
 
 The notebook is intended to produce both lake-level predictor datasets and spatial predictor rasters, depending on the nature of the predictor.
 
-### 2.2 Biodiversity and ecological predictors
+### 3.2 Biodiversity and ecological predictors
 
 Biological datasets are processed into lake-level summaries using the common lake identifier, `dow_join`.
 
@@ -146,7 +202,7 @@ Where multiple observations exist for a lake, the notebook should resolve those 
 
 Duplicate records should be investigated rather than automatically removed. Identical duplicate records may reflect repeated source observations, whereas conflicting records may indicate differences in sampling or data processing that require additional consideration.
 
-### 2.3 Accessibility and distance predictors
+### 3.3 Accessibility and distance predictors
 
 The distance component characterizes spatial relationships that may facilitate the introduction or spread of AIS.
 
@@ -161,7 +217,7 @@ These predictors are intended to represent different potential mechanisms of int
 
 Where appropriate, distance measurements are transformed into relative risk surfaces so that the resulting raster values can be used alongside other spatial predictors.
 
-### 2.4 Stream-network distance to invasion sources
+### 3.4 Stream-network distance to invasion sources
 
 One of the spatial predictors developed in this notebook estimates the distance from lakes to known infested source lakes through the mapped stream network.
 
@@ -219,13 +275,11 @@ The raster band is identified as:
 
 The implementation also exports supporting GeoPackage datasets containing the calculated stream-vertex distances and lake-level distances, along with JSON metadata describing the raster output.
 
-### 2.5 Biodiversity and distance predictor exports
+### 3.5 Biodiversity and distance predictor exports
 
 The notebook exports spatial predictor datasets as GeoTIFF files for subsequent use in the modeling workflow.
 
-At the current development checkpoint, the biodiversity and distance predictor raster exports have been generated.
-
-The stream-network distance-to-source raster is one of these outputs. Other distance predictor outputs, including road-distance surfaces, follow the same general objective of representing spatial accessibility or dispersal relationships.
+The biodiversity and distance predictor raster exports include the stream-network distance-to-source raster and other distance predictor outputs, including road-distance surfaces.
 
 The road-distance raster naming convention currently used is:
 
@@ -233,48 +287,13 @@ The road-distance raster naming convention currently used is:
 
 The lake-level biological and ecological summaries are retained as tabular outputs so that they can be incorporated into the later lake-level predictor integration workflow.
 
-**Current checkpoint:** The biodiversity and distance predictor branch has reached the spatial raster export stage. Its generated GeoTIFFs and associated supporting outputs should be retained as independent branch products.
+**Output checkpoint:** Verify that the expected biodiversity, accessibility, and distance predictor outputs have been generated. Retain the GeoTIFFs, tabular summaries, and supporting files as independent branch products.
+
+**Next step:** Proceed to the water-quality predictor notebook.
 
 ---
 
-## 3. Notebook 2: Remote Sensing Predictors
-
-**Notebook:** `rsd_predictors.ipynb`
-
-### 3.1 Purpose
-
-The remote sensing notebook generates environmental and habitat predictors using remotely sensed data accessed through the Google Earth Engine (GEE) Python API.
-
-Remote sensing provides spatially consistent information about lake conditions and surrounding environments, including characteristics that may vary seasonally or annually.
-
-The notebook is intended to provide a dedicated workflow for retrieving, processing, summarizing, and exporting remotely sensed predictors.
-
-### 3.2 General workflow
-
-The remote sensing workflow will include the following major stages:
-
-1. Initialize and authenticate the Google Earth Engine Python API.
-2. Load the lake spatial dataset and establish the study-area boundaries.
-3. Identify the appropriate satellite imagery and derived environmental datasets.
-4. Apply spatial, temporal, and quality filters.
-5. Calculate relevant remote sensing indices or environmental measurements.
-6. Summarize the resulting information at the lake level.
-7. Export the resulting predictor datasets.
-8. Validate lake identifiers, spatial coverage, and missing values.
-
-The notebook should retain its own intermediate datasets and exported outputs so that remote sensing predictors can be regenerated independently.
-
-### 3.3 Output conventions
-
-Lake-level summaries should use `dow_join` and contain one record per lake.
-
-Where a predictor is better represented spatially, the notebook may also export GeoTIFF files using the same general spatial conventions established in the biodiversity and distance branch.
-
-The specific remote sensing datasets, temporal summaries, and predictor variables will be documented as this notebook is developed.
-
----
-
-## 4. Notebook 3: Water-Chemistry Predictors
+## 4. Notebook 3: Water-Quality Predictors
 
 **Notebook:** `water_chemistry_predictors.ipynb`
 
@@ -286,7 +305,7 @@ Water chemistry can influence the suitability of lakes for AIS establishment and
 
 ### 4.2 General workflow
 
-The water-chemistry workflow will include the following major stages:
+The water-chemistry workflow includes the following major stages:
 
 1. Retrieve and organize the available water-chemistry observations.
 2. Standardize lake identifiers and sampling locations.
@@ -307,17 +326,50 @@ The table should preserve missing values where observations or reliable interpol
 
 Additional spatial outputs may be generated where they are useful for representing the underlying water-chemistry variables.
 
-Specific interpolation methods, predictor variables, and export formats will be documented as the notebook is developed.
+Specific interpolation methods, predictor variables, and export formats should be documented alongside their corresponding processing steps in the notebook.
+
+### 4.4 Water-quality predictor exports
+
+The notebook's final outputs should be retained as independent branch products.
+
+Before proceeding to GEE integration, verify that the expected water-quality predictor outputs have been generated and that their spatial or tabular formats are compatible with the intended integration workflow.
+
+**Output checkpoint:** The three Python predictor branches should now have generated their respective final outputs.
+
+**Next step:** Proceed to the GEE upload and formatting workflow described in `GEE_INTEGRATION.md`.
 
 ---
 
-## 5. Integration of Predictor Branches
+## 5. GEE Integration and Final Predictor Export
 
-The three predictor notebooks are designed to generate independent outputs that can be combined during a later integration stage.
+The three Python notebooks generate independent predictor products. Their spatial raster outputs are subsequently brought together in Google Earth Engine to produce the final predictor image used for AIS distribution and risk modeling.
+
+This is a separate workflow stage from Python predictor generation and is documented in:
+
+**`GEE_INTEGRATION.md` — GEE Upload, Integration, and Predictor Export Guide**
+
+The GEE integration guide provides instructions for:
+
+1. Preparing the final GeoTIFF outputs from each Python predictor notebook.
+2. Uploading the generated predictor rasters to the user's Google Earth Engine Assets.
+3. Organizing and referencing the uploaded image assets.
+4. Loading the remote sensing, biodiversity/distance, invasive-species, and water-quality predictor images.
+5. Standardizing raster band names to a consistent set of predictor names.
+6. Combining the individual predictor images into a single multiband predictor image.
+7. Clipping the resulting image to the appropriate training-state boundary.
+8. Exporting the final predictor stack to Google Earth Engine Assets or Google Drive.
+
+The guide also includes the JavaScript code used to rename raster bands, assemble the final predictor image, and configure the export.
+
+**Important:** The Python predictor notebooks and the GEE integration script serve different purposes. The Python notebooks generate the individual predictor products; the GEE script prepares and combines those products into the final multiband image. Users should complete the three Python workflows and verify their outputs before beginning the GEE integration process.
+
+---
+
+## 6. Integration and Validation Considerations
 
 The integration process should not repeat the scientific processing performed in the individual notebooks. Instead, it should validate the outputs and combine them into a consistent modeling dataset.
 
-The integration stage will be responsible for:
+For lake-level tabular outputs, integration will be responsible for:
 
 1. Identifying the final output from each predictor branch.
 2. Validating the `dow_join` identifier.
@@ -326,44 +378,54 @@ The integration stage will be responsible for:
 5. Identifying missing predictor values.
 6. Merging compatible lake-level predictor tables.
 7. Validating the final integrated dataset.
-8. Preparing the predictor datasets for spatial modeling and model evaluation.
+8. Preparing the predictor datasets for subsequent modeling and evaluation.
 
-Spatial raster outputs will also need to be checked for compatible coordinate reference systems, resolution, extent, and alignment before they are used together in raster-based modeling.
+For spatial raster outputs, the GEE integration workflow should verify:
+
+- Compatible coordinate reference systems.
+- Appropriate spatial extent and coverage.
+- Consistent pixel resolution and alignment.
+- Appropriate data types.
+- Correct band names and band order.
+- Consistent NoData and masking behavior.
+- Preservation of meaningful differences between measured, modeled, and relative-risk predictors.
 
 Importantly, the integration process should preserve the distinction between measured observations, derived lake-level summaries, interpolated estimates, and relative spatial risk surfaces. These variables represent different types of information and should remain interpretable throughout model development.
 
 ---
 
-## 6. Current Development Status
+## 7. Current Development Status
 
 The predictor workflow is being developed incrementally, with each notebook treated as an independent component.
 
 | Component | Current status |
 |---|---|
+| Remote sensing predictors | Development underway |
 | Biodiversity and ecological predictors | Development underway |
 | Accessibility and distance predictors | Development underway |
 | Stream-network distance to invasion sources | Implemented and raster exported |
 | Biodiversity and distance GeoTIFF exports | Generated |
-| Remote sensing predictors | Pending development |
-| Water-chemistry predictors | Pending development |
-| Predictor integration | Pending |
+| Water-quality predictors | Development underway |
+| GEE upload and asset organization | Documentation to be completed |
+| GEE predictor integration and band formatting | Documentation and script to be completed |
+| Final multiband predictor export | Pending |
 | Final model-ready predictor dataset | Pending |
 
-### Current milestone
+### Recommended execution sequence
 
-The first predictor branch has progressed through the generation and export of its biodiversity and distance-related raster outputs.
+The recommended sequence for completing the predictor-generation and integration workflow is:
 
-The next development stages are:
-
-1. Complete and document any remaining biodiversity/distance predictor validation and exports.
-2. Develop the remote sensing predictor notebook.
-3. Develop the water-chemistry predictor notebook.
-4. Build the predictor integration workflow.
-5. Validate the integrated predictor datasets before proceeding to model development.
+1. Complete the remote sensing predictor notebook and retain its final outputs.
+2. Complete and validate the biodiversity and distance predictor notebook.
+3. Complete the water-quality predictor notebook and retain its final outputs.
+4. Follow `GEE_INTEGRATION.md` to upload the generated rasters and organize the corresponding Earth Engine assets.
+5. Run the GEE integration script to standardize band names and assemble the final predictor image.
+6. Export and validate the final multiband predictor stack.
+7. Proceed to downstream model development and evaluation.
 
 ---
 
-## 7. Reproducibility and Documentation
+## 8. Reproducibility and Documentation
 
 Each notebook should contain sufficient documentation for another user to understand and reproduce its processing steps.
 
@@ -381,5 +443,7 @@ At a minimum, each notebook should document:
 Where possible, notebook execution should be organized into clearly labeled sections, with input paths and user-adjustable parameters defined near the beginning of the notebook.
 
 The three predictor branches should remain independently executable, and their outputs should be retained so that changes to one predictor group do not require unnecessary regeneration of the others.
+
+The GEE integration guide should similarly document the required image assets, user-adjustable configuration settings, band-name conventions, and export destinations.
 
 The ultimate goal is a reproducible, modular predictor-generation workflow that produces well-documented ecological, environmental, and spatial datasets for subsequent AIS distribution and risk modeling.
