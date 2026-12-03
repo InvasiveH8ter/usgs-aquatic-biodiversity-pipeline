@@ -1448,37 +1448,7 @@ Review the job summary carefully. Confirm that the expected downstream rules and
 
 Do not remove `--dry-run` until the full job expansion has been reviewed and the user is ready to proceed.
 
-### 11.4 Run BLAST and taxonomy processing
-
-Before launching the remaining downstream analyses, generate the BLAST results and taxonomy artifacts required by the evaluation and synthesis workflows.
-
-Run:
-
-```bash
-snakemake \
-    --snakefile workflow/Snakefile \
-    --cores 10 \
-    --printshellcmds \
-    --until assign_taxonomy
-```
-
-This command executes the workflow dependencies needed to reach the `taxonomy_artifacts` target. It allows the required BLAST searches and taxonomy processing to complete before downstream evaluation begins.
-
-Review the terminal output and confirm that the BLAST and taxonomy jobs complete successfully.
-
-**Important:** The `taxonomy_artifacts` target must be available in the Snakefile. If Snakemake reports that the target is missing, inspect the available rules with:
-
-```bash
-snakemake \
-    --snakefile workflow/Snakefile \
-    --list
-```
-
-Do not proceed to downstream evaluation until the required taxonomy assignment files have been generated.
-
-### 11.5 Launch the remaining downstream analyses
-
-After BLAST and taxonomy processing have completed successfully, launch the remaining downstream workflow using the default target:
+### 11.4 Launch the remaining downstream analyses
 
 ```bash
 snakemake \
