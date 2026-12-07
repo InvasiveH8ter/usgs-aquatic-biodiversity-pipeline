@@ -12,23 +12,15 @@ effects of:
 
 Experimental design
 -------------------
-Baseline:
-    min_identity = 97
-    min_query_coverage = 90
+The baseline and treatment configurations are read from
+config/experiments.yml.
 
-Identity treatments:
-    identity_090
-    identity_095
-    identity_098
-    identity_099
+Each treatment is compared with the configured baseline while
+the other threshold is held constant.
 
-Query-coverage treatments:
-    coverage_070
-    coverage_080
-    coverage_095
-
-Each treatment is compared with the baseline while the other
-threshold is held constant.
+The experiment YAML is the source of truth for the experimental
+design. The generated experiment registry is independently
+validated against that design.
 
 The script does not rerun taxonomy assignment, BLAST retrieval,
 or taxonomy evaluation. It does not modify evaluation outputs.
@@ -55,71 +47,217 @@ import pandas as pd
 
 EXPECTED_MARKERS = ["COI", "ND1"]
 
-BASELINE_ID = "baseline"
+# These values are populated from config/experiments.yml
+# by load_experiment_design() before synthesis begins.
 
-EXPECTED_PARAMETERS = {
-    "baseline": {
-        "min_identity": 97,
-        "min_query_coverage": 90,
-        "max_evalue": 1e-20,
-    },
-    "identity_090": {
-        "min_identity": 90,
-        "min_query_coverage": 90,
-        "max_evalue": 1e-20,
-    },
-    "identity_095": {
-        "min_identity": 95,
-        "min_query_coverage": 90,
-        "max_evalue": 1e-20,
-    },
-    "identity_098": {
-        "min_identity": 98,
-        "min_query_coverage": 90,
-        "max_evalue": 1e-20,
-    },
-    "identity_099": {
-        "min_identity": 99,
-        "min_query_coverage": 90,
-        "max_evalue": 1e-20,
-    },
-    "coverage_070": {
-        "min_identity": 97,
-        "min_query_coverage": 70,
-        "max_evalue": 1e-20,
-    },
-    "coverage_080": {
-        "min_identity": 97,
-        "min_query_coverage": 80,
-        "max_evalue": 1e-20,
-    },
-    "coverage_095": {
-        "min_identity": 97,
-        "min_query_coverage": 95,
-        "max_evalue": 1e-20,
-    },
-}
+BASELINE_ID: str
+BASELINE_PARAMETERS: dict[str, Any]
 
-EXPECTED_TAXONOMY_CONFIGS = list(EXPECTED_PARAMETERS)
+EXPECTED_PARAMETERS: dict[str, dict[str, Any]]
+EXPECTED_TAXONOMY_CONFIGS: list[str]
+EXPECTED_TREATMENT_CONFIGS: list[str]
 
-EXPECTED_TREATMENT_CONFIGS = [
-    config
-    for config in EXPECTED_TAXONOMY_CONFIGS
-    if config != BASELINE_ID
-]
+IDENTITY_CONFIGS: list[str]
+COVERAGE_CONFIGS: list[str]
 
-IDENTITY_CONFIGS = [
-    "identity_090",
-    "identity_095",
-    "identity_098",
-    "identity_099",
-]
 
-COVERAGE_CONFIGS = [
-    "coverage_070",
-    "coverage_080",
-    "coverage_095",
-]
+def load_experiment_design(path: Path) -> None:
+    """
+    Load taxonomy experiment expectations from experiments.yml.
+
+    The YAML file is the source of truth for:
+        - baseline ID and parameters
+        - taxonomy treatment IDs
+        - treatment parameters
+        - identity and coverage treatment groups
+
+    The generated TSV registry is validated independently
+    against these definitions.
+    """
+
+    global BASELINE_ID
+    global BASELINE_PARAMETERS
+    global EXPECTED_PARAMETERS
+    global EXPECTED_TAXONOMY_CONFIGS
+    global EXPECTED_TREATMENT_CONFIGS
+    global IDENTITY_CONFIGS
+    global COVERAGE_CONFIGS
+
+    try:
+        import yaml
+    except ImportError as exc:
+        raise ImportError(
+            "PyYAML is required to read experiments.yml. "
+            "Install it in the Snakemake environment."
+        ) from exc
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Experiment configuration not found: {path}"
+        )
+
+    with path.open("r", encoding="utf-8") as handle:
+        config = yaml.safe_load(handle)
+
+    if not isinstance(config, dict):
+        raise ValueError(
+            "Experiment configuration must contain a YAML mapping."
+        )
+
+    BASELINE_ID = str(config.get("baseline_id", "")).strip()
+
+    if not BASELINE_ID:
+        raise ValueError(
+            "experiments.yml must define a non-empty baseline_id."
+        )
+
+    baseline = config.get("baseline", {})
+    BASELINE_PARAMETERS = baseline.get("taxonomy")
+
+    required_parameters = {
+        "min_identity",
+        "min_query_coverage",
+        "max_evalue",
+    }
+
+    if not isinstance(BASELINE_PARAMETERS, dict):
+        raise ValueError(
+            "experiments.yml must define baseline.taxonomy."
+        )
+
+    missing = required_parameters - set(BASELINE_PARAMETERS)
+
+    if missing:
+        raise ValueError(
+            "Baseline taxonomy configuration is missing "
+            f"parameters: {sorted(missing)}"
+        )
+
+    BASELINE_PARAMETERS = {
+        key: float(BASELINE_PARAMETERS[key])
+        for key in required_parameters
+    }
+
+    EXPECTED_PARAMETERS = {
+        BASELINE_ID: BASELINE_PARAMETERS.copy()
+    }
+
+    IDENTITY_CONFIGS = []
+    COVERAGE_CONFIGS = []
+
+    treatments = config.get("taxonomy", [])
+
+    if not isinstance(treatments, list):
+        raise ValueError(
+            "The taxonomy section in experiments.yml "
+            "must be a list of treatments."
+        )
+
+    for treatment in treatments:
+
+        if not isinstance(treatment, dict):
+            raise ValueError(
+                f"Invalid taxonomy treatment: {treatment}"
+            )
+
+        experiment_id = str(
+            treatment.get("experiment_id", "")
+        ).strip()
+
+        treatment_baseline = str(
+            treatment.get("baseline_id", "")
+        ).strip()
+
+        parameter = str(
+            treatment.get("parameter", "")
+        ).strip()
+
+        if not experiment_id:
+            raise ValueError(
+                "A taxonomy treatment is missing experiment_id."
+            )
+
+        if experiment_id == BASELINE_ID:
+            raise ValueError(
+                f"Treatment ID '{experiment_id}' conflicts "
+                "with the baseline ID."
+            )
+
+        if experiment_id in EXPECTED_PARAMETERS:
+            raise ValueError(
+                f"Duplicate taxonomy experiment ID: {experiment_id}"
+            )
+
+        if treatment_baseline != BASELINE_ID:
+            raise ValueError(
+                f"Taxonomy treatment '{experiment_id}' references "
+                f"baseline '{treatment_baseline}', but the configured "
+                f"baseline is '{BASELINE_ID}'."
+            )
+
+        if parameter not in {
+            "min_identity",
+            "min_query_coverage",
+        }:
+            raise ValueError(
+                f"Unsupported taxonomy treatment parameter "
+                f"'{parameter}' in '{experiment_id}'. "
+                "Only min_identity and min_query_coverage "
+                "are supported by this synthesis."
+            )
+
+        if "value" not in treatment:
+            raise ValueError(
+                f"Taxonomy treatment '{experiment_id}' "
+                "does not define a value."
+            )
+
+        parameters = BASELINE_PARAMETERS.copy()
+        parameters[parameter] = float(treatment["value"])
+
+        EXPECTED_PARAMETERS[experiment_id] = parameters
+
+        if parameter == "min_identity":
+            IDENTITY_CONFIGS.append(experiment_id)
+        else:
+            COVERAGE_CONFIGS.append(experiment_id)
+
+    EXPECTED_TAXONOMY_CONFIGS = list(
+        EXPECTED_PARAMETERS
+    )
+
+    EXPECTED_TREATMENT_CONFIGS = [
+        experiment_id
+        for experiment_id in EXPECTED_TAXONOMY_CONFIGS
+        if experiment_id != BASELINE_ID
+    ]
+
+    if not IDENTITY_CONFIGS and not COVERAGE_CONFIGS:
+        raise ValueError(
+            "No taxonomy treatments were defined in experiments.yml."
+        )
+
+    logging.info(
+        "Loaded taxonomy experiment design from %s",
+        path,
+    )
+    logging.info("Baseline ID: %s", BASELINE_ID)
+    logging.info(
+        "Baseline parameters: %s",
+        BASELINE_PARAMETERS,
+    )
+    logging.info(
+        "Taxonomy configurations: %s",
+        len(EXPECTED_TAXONOMY_CONFIGS),
+    )
+    logging.info(
+        "Identity treatments: %s",
+        IDENTITY_CONFIGS,
+    )
+    logging.info(
+        "Coverage treatments: %s",
+        COVERAGE_CONFIGS,
+    )
 
 RANKS = [
     "domain",
@@ -299,6 +437,7 @@ def metric_unit(metric: str) -> str:
 
 
 def threshold_group(taxonomy_id: str) -> str:
+
     if taxonomy_id in IDENTITY_CONFIGS:
         return "min_identity"
 
@@ -474,9 +613,21 @@ def load_registry(
 
         expected = EXPECTED_PARAMETERS.get(experiment_id)
 
+        parameters_match = (
+            expected is not None
+            and set(parameters) >= set(expected)
+            and all(
+                np.isclose(
+                    float(parameters[key]),
+                    float(expected[key]),
+                )
+                for key in expected
+            )
+        )
+
         validation.add(
             f"registry_parameters_{experiment_id}",
-            parameters == expected,
+            parameters_match,
             parameters,
             expected,
         )
@@ -492,11 +643,15 @@ def load_registry(
         except Exception:
             continue
 
+    expected_evalue = float(
+        BASELINE_PARAMETERS["max_evalue"]
+    )
+
     validation.add(
         "registry_fixed_max_evalue",
-        observed_evalues == {1e-20},
+        observed_evalues == {expected_evalue},
         sorted(observed_evalues),
-        [1e-20],
+        [expected_evalue],
     )
 
     return taxonomy
@@ -914,6 +1069,14 @@ def validate_evaluation_tables(
         # Threshold isolation
         # ----------------------------------------------------
 
+        baseline_identity = float(
+            BASELINE_PARAMETERS["min_identity"]
+        )
+
+        baseline_coverage = float(
+            BASELINE_PARAMETERS["min_query_coverage"]
+        )
+
         for _, row in threshold.iterrows():
 
             taxonomy_id = str(row["taxonomy_id"])
@@ -921,22 +1084,27 @@ def validate_evaluation_tables(
             if taxonomy_id == BASELINE_ID:
                 continue
 
-            expected = registry_parameters[taxonomy_id]
+            expected = registry_parameters.get(taxonomy_id)
+
+            if expected is None:
+                continue
 
             identity_changed = not np.isclose(
                 float(expected["min_identity"]),
-                97.0,
+                baseline_identity,
             )
 
             coverage_changed = not np.isclose(
                 float(expected["min_query_coverage"]),
-                90.0,
+                baseline_coverage,
             )
 
             if identity_changed and not coverage_changed:
                 expected_parameter = "min_identity"
+
             elif coverage_changed and not identity_changed:
                 expected_parameter = "min_query_coverage"
+
             else:
                 expected_parameter = "INVALID"
 
@@ -1824,6 +1992,13 @@ def parse_args() -> argparse.Namespace:
             "for min_identity and min_query_coverage."
         )
     )
+    
+    parser.add_argument(
+        "--experiments",
+        required=True,
+        type=Path,
+        help="Experiment design YAML file (experiments.yml).",
+    )
 
     parser.add_argument(
         "--registry",
@@ -1864,10 +2039,14 @@ def main() -> int:
     args = parse_args()
 
     configure_logging(args.verbose)
+    load_experiment_design(
+        args.experiments
+    )
 
     logging.info("=" * 65)
     logging.info("TAXONOMY THRESHOLD SYNTHESIS")
     logging.info("=" * 65)
+    logging.info("Experiment design: %s", args.experiments)
 
     logging.info("Registry: %s", args.registry)
     logging.info("Evaluation directory: %s", args.evaluation_dir)

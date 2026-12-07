@@ -832,6 +832,10 @@ rule synthesize_taxonomy:
             SYNTHESIZE_TAXONOMY_SCRIPT
         ),
 
+        experiments=str(
+            EXPERIMENTS_FILE
+        ),
+
         registry=str(
             SYNTHESIS_REGISTRY_FILE
         ),
@@ -878,6 +882,7 @@ rule synthesize_taxonomy:
         mkdir -p {params.output_dir:q}
 
         python {input.script:q} \
+            --experiments {input.experiments:q} \
             --registry {input.registry:q} \
             --evaluation-dir {params.evaluation_dir:q} \
             --outdir {params.output_dir:q} \
