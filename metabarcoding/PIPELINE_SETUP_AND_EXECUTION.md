@@ -148,130 +148,110 @@ If the expected files or directories are missing, stop and verify that the corre
 
 ---
 
-## 3. Prepare the sequencing data
+### 3. Prepare the sequencing data
 
-### 3.1 Locate the raw sequencing files
+### 3.1 Locate and download the example sequencing dataset
 
-The raw FASTQ files are not distributed with the GitHub repository.
+The raw FASTQ files are not distributed through the GitHub repository because of their size.
 
-They must be transferred into:
+The example dataset used to test the metabarcoding pipeline is publicly available through the USGS ScienceBase data repository:
 
-```text
-metabarcoding/data/
-```
+Example sequencing dataset:
 
-Create the directory if necessary:
+https://www.sciencebase.gov/catalog/item/646e38d4d34ee02593fb5869
 
-```bash
+To download the dataset:
+
+Open the ScienceBase link in your web browser.
+
+Navigate to the item's available files and download the sequencing dataset.
+
+Save the downloaded archive to a convenient location on your computer.
+
+Extract the archive into a dedicated directory.
+
+For this example, we will use the following Windows directory:
+
+C:\Users\YOUR_USERNAME\USGS_WI\example_fastq
+
+You can use a different directory if preferred. Avoid extracting the dataset directly into your Windows Downloads folder, since keeping sequencing data in a dedicated directory makes it easier to manage and reuse.
+
+After extraction, the directory should contain the paired-end FASTQ files. The files may initially be organized in one or more subdirectories, depending on the downloaded archive.
+
+Important: Do not rename individual FASTQ files unless necessary. The pipeline expects specific paired-end filename conventions, described below.
+
+### 3.2 Create the sequencing data directory
+
+The pipeline expects raw sequencing files inside the metabarcoding/data/ directory.
+
+From the metabarcoding project root, create the directory:
+
 mkdir -p data
-```
 
-The current workflow expects compressed paired-end FASTQ files.
+The resulting project structure should look like:
 
-The forward-read naming convention is:
+metabarcoding/
+├── config/
+├── data/
+├── resources/
+├── results/
+├── workflow/
+├── logs/
+├── Snakefile
+└── config.yml
 
-```text
-*_R1_001.fastq.gz
-```
+### 3.3 Access Windows files from Ubuntu (WSL2)
 
-The matching reverse-read naming convention is:
+If the sequencing dataset was downloaded and extracted on your Windows computer, it can be accessed directly from Ubuntu through the Windows filesystem.
 
-```text
-*_R2_001.fastq.gz
-```
+WSL2 automatically mounts the Windows C: drive at:
 
-Example:
+/mnt/c/
 
-```text
-data/
-├── Sample01_R1_001.fastq.gz
-├── Sample01_R2_001.fastq.gz
-├── Sample02_R1_001.fastq.gz
-├── Sample02_R2_001.fastq.gz
-├── Sample03_R1_001.fastq.gz
-└── Sample03_R2_001.fastq.gz
-```
+For example, if the dataset was extracted to:
 
-The forward and reverse files must have matching sample prefixes.
+C:\Users\YOUR_USERNAME\RAW_DATA\example_fastq
 
-### 3.2 Confirm that the FASTQ files are present
+The equivalent Ubuntu path is:
 
-```bash
-find data -maxdepth 1 -type f -name '*.fastq.gz' | sort
-```
+/mnt/c/Users/YOUR_USERNAME/RAW_DATA/example_fastq
 
-Count the forward reads:
+No additional filesystem mounting configuration is necessary.
 
-```bash
-find data -maxdepth 1 -type f -name '*_R1_001.fastq.gz' | wc -l
-```
+To verify that Ubuntu can access the extracted files, run:
 
-Count the reverse reads:
+ls -lh /mnt/c/Users/YOUR_USERNAME/RAW_DATA/example_fastq
 
-```bash
-find data -maxdepth 1 -type f -name '*_R2_001.fastq.gz' | wc -l
-```
+Replace YOUR_USERNAME with your Windows username.
 
-The two counts should match.
+### 3.4 Transfer the FASTQ files into the project
 
-### 3.3 Check for unmatched read pairs
+Recommended approach: Copy the FASTQ files into the Linux project directory.
 
-Run:
+Running Snakemake and QIIME 2 directly against files stored in the Linux filesystem generally provides better filesystem performance than repeatedly accessing files through the Windows-mounted filesystem.
 
-```bash
-python - <<'PY'
-from pathlib import Path
+Use the following command, substituting your Windows username and extraction directory as necessary:
 
-data_dir = Path("data")
+find /mnt/c/Users/YOUR_USERNAME/RAW_DATA/example_fastq \
+    -type f \
+    -name '*.fastq.gz' \
+    -exec cp -n {} data/ \;
 
-r1_files = sorted(data_dir.glob("*_R1_001.fastq.gz"))
+This command:
 
-missing_r2 = []
-for r1 in r1_files:
-    r2 = Path(str(r1).replace("_R1_001.fastq.gz", "_R2_001.fastq.gz"))
-    if not r2.exists():
-        missing_r2.append((r1.name, r2.name))
+Searches the extracted dataset directory and its subdirectories.
 
-r2_files = sorted(data_dir.glob("*_R2_001.fastq.gz"))
+Finds compressed FASTQ files.
 
-print(f"Forward reads: {len(r1_files)}")
-print(f"Reverse reads: {len(r2_files)}")
+Copies them into the project's data/ directory.
 
-if missing_r2:
-    print("\nMissing reverse-read partners:")
-    for r1, r2 in missing_r2:
-        print(f"  {r1} -> expected {r2}")
-    raise SystemExit("FAIL: Unmatched forward reads.")
+Preserves the original downloaded files.
 
-if len(r1_files) != len(r2_files):
-    raise SystemExit("FAIL: Forward and reverse read counts differ.")
+Does not overwrite existing files with the same name.
 
-print("\nPASS: Forward and reverse FASTQ files are paired.")
-PY
-```
+After copying, the FASTQ files should be located directly inside:
 
-Do not proceed until the file-pair validation succeeds.
-
-### 3.4 Check FASTQ integrity
-
-A corrupted or incomplete FASTQ file can cause failures during import or subsequent sequence processing.
-
-At minimum, test the gzip integrity of the files:
-
-```bash
-for f in data/*.fastq.gz; do
-    gzip -t "$f" || {
-        echo "FAILED: $f"
-        exit 1
-    }
-done
-
-echo "PASS: All FASTQ files passed gzip integrity checks."
-```
-
-This verifies file compression integrity. It does not establish that the biological reads are of acceptable quality.
-
----
+metabarcoding/data/
 
 ## 4. Prepare the sample metadata
 
@@ -1464,15 +1444,11 @@ snakemake \
 
 This command previews the default target and should not execute the jobs.
 
-Review the job summary carefully.
+Review the job summary carefully. Confirm that the expected downstream rules and job counts are included.
 
 Do not remove `--dry-run` until the full job expansion has been reviewed and the user is ready to proceed.
 
-### 11.4 Launch downstream analyses
-
-The downstream workflow should be launched using the default target only after the core processing checkpoint and downstream job review are complete.
-
-The full execution command is:
+### 11.4 Launch the remaining downstream analyses
 
 ```bash
 snakemake \
@@ -1481,15 +1457,13 @@ snakemake \
     --printshellcmds
 ```
 
-This is the full workflow command.
+This is the full workflow command. Snakemake will evaluate the default target, identify which jobs remain incomplete, and execute the required downstream analyses. Previously completed, up-to-date jobs should not be rerun unnecessarily.
 
 **Do not use this command as the initial test of a new installation or dataset.**
 
 It requests the default target and can initiate the complete downstream analysis.
 
 The appropriate number of cores depends on available memory and CPU resources. Increasing the core count does not guarantee faster execution if memory becomes limiting.
-
----
 
 ## 12. Monitoring execution
 
