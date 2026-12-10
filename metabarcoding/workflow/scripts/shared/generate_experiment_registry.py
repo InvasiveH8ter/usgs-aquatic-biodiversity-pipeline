@@ -999,19 +999,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--experiments",
         type=Path,
-        default=Path(
-            "/qiime2_project/config/experiments.yml"
-        ),
-        help="Path to experiments.yml.",
+        required=True,
+        help="Path to the OFAT experiment configuration YAML.",
     )
 
     parser.add_argument(
         "--outdir",
         type=Path,
-        default=Path(
-            "/qiime2_project/results/experiments"
-        ),
-        help="Output directory for registry files.",
+        required=True,
+        help="Output directory for the OFAT registry files.",
     )
 
     parser.add_argument(

@@ -29,37 +29,37 @@ Taxonomic comparisons are performed independently at each rank.
 Inputs
 ------
 DADA2 exports:
-    results/exports/dada2/{marker}/{dada2_id}/feature-table/feature-table.tsv
-    results/exports/dada2/{marker}/{dada2_id}/rep-seqs/dna-sequences.fasta
-    results/exports/dada2/{marker}/{dada2_id}/denoising-stats.tsv
+    results/ofat/exports/dada2/{marker}/{dada2_id}/
+        feature-table/feature-table.tsv
+        rep-seqs/dna-sequences.fasta
+        denoising-stats.tsv
 
 Taxonomy artifacts:
-    results/taxonomy/{marker}/{dada2_id}/
-        {baseline_filtering_id}/{baseline_taxonomy_id}/
+    results/ofat/taxonomy/{marker}/{dada2_id}/
+        unfiltered/{baseline_taxonomy_id}/
         taxonomy_assignments.tsv
 
 Configuration:
     config/config.yml
-    config/experiments.yml
+    config/ofat_experiments.yml
 
 Outputs
 -------
-Direct evaluation:
-    run_summary.tsv
-    sample_metrics.tsv
-    asv_prevalence.tsv
-    input_validation.tsv
-    pairwise_config_comparison.tsv
-    sample_config_comparison.tsv
-
-Taxonomy evaluation:
-    taxonomy_run_summary.tsv
-    taxonomy_assignment_comparison.tsv
-    taxonomy_assignment_changes.tsv
-    taxonomy_rank_comparison.tsv
+Evaluation:
+    results/ofat/evaluation/dada2/
+        run_summary.tsv
+        sample_metrics.tsv
+        asv_prevalence.tsv
+        input_validation.tsv
+        pairwise_config_comparison.tsv
+        sample_config_comparison.tsv
+        taxonomy_run_summary.tsv
+        taxonomy_assignment_comparison.tsv
+        taxonomy_assignment_changes.tsv
+        taxonomy_rank_comparison.tsv
 
 Plots:
-    plots/
+    results/ofat/evaluation/dada2/plots/
 
 This script is downstream and non-mutating. It does not modify DADA2
 outputs, representative sequences, BLAST results, or taxonomy assignments.
@@ -1832,22 +1832,25 @@ def main() -> int:
 
     parser.add_argument(
         "--experiments",
-        default="config/experiments.yml",
-        help="Path to the experiment config YAML.",
+        default="config/ofat_experiments.yml",
+        help="Path to the OFAT experiment config YAML.",
     )
 
     parser.add_argument(
         "--results-dir",
-        default=None,
-        help="Results directory; defaults to results_dir in config.yml.",
+        default="results/ofat",
+        help=(
+            "OFAT results directory. "
+            "Defaults to results/ofat."
+        ),
     )
 
     parser.add_argument(
         "--taxonomy-dir",
         default=None,
         help=(
-            "Taxonomy results directory; defaults to "
-            "results_dir/taxonomy."
+            "Taxonomy artifact directory. "
+            "Defaults to results-dir/taxonomy."
         ),
     )
 
@@ -1861,8 +1864,8 @@ def main() -> int:
         "--output-dir",
         default=None,
         help=(
-            "Evaluation output directory; defaults to "
-            "results/evaluation/dada2."
+            "Evaluation output directory. "
+            "Defaults to results-dir/evaluation/dada2."
         ),
     )
 
@@ -1878,10 +1881,7 @@ def main() -> int:
     config = load_yaml(config_path)
     experiments = load_yaml(experiments_path)
 
-    results_dir = Path(
-        args.results_dir
-        or config.get("results_dir", "results")
-    )
+    results_dir = Path(args.results_dir)
 
     taxonomy_dir = Path(
         args.taxonomy_dir

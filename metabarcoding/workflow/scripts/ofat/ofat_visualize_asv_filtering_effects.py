@@ -26,10 +26,10 @@ The script is strictly non-mutating with respect to analytical outputs.
 It reads synthesis tables and writes figures, a manifest, and a report.
 
 Expected input directory:
-    results/synthesis/asv_filtering/
+    results/ofat/synthesis/asv_filtering/
 
 Output directory:
-    results/visualization/asv_filtering/
+    results/ofat/visualization/asv_filtering/
 """
 
 from __future__ import annotations

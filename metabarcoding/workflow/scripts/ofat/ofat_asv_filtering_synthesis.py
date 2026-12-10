@@ -59,7 +59,7 @@ coverage for filtering effects, DADA2 comparisons, and interactions.
 
 Expected directory structure
 -----------------------------
-results/evaluation/asv_filters/
+results/ofat/evaluation/filtering/
     COI/
         baseline/
             baseline/
@@ -74,14 +74,14 @@ results/evaluation/asv_filters/
 
 Expected registry
 -----------------
-results/experiments/registry.tsv
+results/ofat/experiments/registry.tsv
 
 Usage
 -----
-python workflow/scripts/asv_filtering_synthesis.py \
-    --registry results/experiments/registry.tsv \
-    --evaluation-dir results/evaluation/asv_filters \
-    --outdir results/synthesis/asv_filtering \
+python workflow/scripts/ofat/ofat_asv_filtering_synthesis.py \
+    --registry results/ofat/experiments/registry.tsv \
+    --evaluation-dir results/ofat/evaluation/filtering \
+    --outdir results/ofat/synthesis/asv_filtering \
     --verbose
 """
 
@@ -1890,19 +1890,19 @@ def parse_args():
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path("results/experiments/registry.tsv"),
+        default=Path("results/ofat/experiments/registry.tsv"),
     )
 
     parser.add_argument(
         "--evaluation-dir",
         type=Path,
-        default=Path("results/evaluation/asv_filters"),
+        default=Path("results/ofat/evaluation/filtering"),
     )
 
     parser.add_argument(
         "--outdir",
         type=Path,
-        default=Path("results/synthesis/asv_filtering"),
+        default=Path("results/ofat/synthesis/asv_filtering"),
     )
 
     parser.add_argument(

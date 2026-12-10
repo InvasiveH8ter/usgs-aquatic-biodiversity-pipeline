@@ -7,37 +7,40 @@
 # Taxonomic thresholds (identity, query coverage, and E-value)
 # are applied downstream by the taxonomy assignment workflow.
 #
-# Two branches are generated:
+# Three branches are generated:
 #
 # 1. Phase 1 filtered ASVs:
 #    marker × DADA2 configuration × filtering experiment
 #
 # 2. Unfiltered baseline ASVs:
-#    marker × baseline DADA2 configuration
+#    marker × DADA2 configuration
 #
-# The unfiltered branch provides the pre-Phase-1-filtering
-# taxonomy reference used by downstream evaluation.
+# 3. Unfiltered retrieval-depth sensitivity:
+#    marker × retrieval-depth experiment
 #
 # FILTERED INPUT:
-#   results/filtering/{marker}/{dada2_id}/{filtering_id}/
+#   results/ofat/filtering/{marker}/{dada2_id}/{filtering_id}/
 #       filtered/rep-seqs.fasta
 #
 # UNFILTERED INPUT:
-#   results/exports/dada2/{marker}/{BASELINE_ID}/
+#   results/ofat/exports/dada2/{marker}/{dada2_id}/
 #       rep-seqs/dna-sequences.fasta
 #
 # FILTERED OUTPUT:
-#   results/blast/{marker}/{dada2_id}/{filtering_id}/
+#   results/ofat/blast/{marker}/{dada2_id}/{filtering_id}/
 #       blast_results.tsv
 #
 # UNFILTERED OUTPUT:
-#   results/blast/{marker}/{BASELINE_ID}/unfiltered/
+#   results/ofat/blast/{marker}/{dada2_id}/unfiltered/
 #       blast_results.tsv
+#
+# RETRIEVAL-DEPTH OUTPUT:
+#   results/ofat/blast/{marker}/{BASELINE_ID}/unfiltered/
+#       {retrieval_id}/blast_results.tsv
 # ============================================================
 
 from pathlib import Path
 import re
-
 
 
 # ============================================================
@@ -47,7 +50,7 @@ import re
 if "MARKER_CONFIG" not in globals() or "MARKERS" not in globals():
     raise ValueError(
         "MARKER_CONFIG and MARKERS must be defined in the "
-        "main Snakefile before including blast_asvs.smk."
+        "main Snakefile before including ofat_blast_asvs.smk."
     )
 
 BLAST_CONFIG = config.get("blast", {})
@@ -73,21 +76,52 @@ BLAST_MAX_TARGETS = int(
     BLAST_CONFIG.get("max_target_seqs", 500)
 )
 
-# ------------------------------------------------------------
-# BLAST retrieval-depth experiment registry
-# ------------------------------------------------------------
+BLAST_TASK = BLAST_CONFIG.get("task", "blastn")
 
-if "BLAST_RETRIEVAL_CONFIGS" not in globals():
+BLAST_OUTFMT = (
+    "6 qseqid sseqid pident length mismatch gapopen "
+    "qstart qend sstart send evalue bitscore "
+    "qlen slen qcovs stitle"
+)
+
+
+# ============================================================
+# VALIDATE REQUIRED REGISTRY DEFINITIONS
+# ============================================================
+
+required_registry_names = [
+    "BASELINE_ID",
+    "DADA2_IDS",
+    "FILTERING_IDS",
+    "FILTERING_RUNS",
+    "BLAST_RETRIEVAL_CONFIGS",
+    "BLAST_RETRIEVAL_SENSITIVITY_IDS",
+    "MARKERS",
+    "MARKER_CONFIG",
+]
+
+missing_registry_names = [
+    name
+    for name in required_registry_names
+    if name not in globals()
+]
+
+if missing_registry_names:
     raise ValueError(
-        "BLAST_RETRIEVAL_CONFIGS must be defined in the "
-        "main Snakefile before including blast_asvs.smk."
+        "Missing required BLAST registry definitions: "
+        + ", ".join(missing_registry_names)
     )
 
-if "BLAST_RETRIEVAL_SENSITIVITY_IDS" not in globals():
+if BASELINE_ID not in DADA2_IDS:
     raise ValueError(
-        "BLAST_RETRIEVAL_SENSITIVITY_IDS must be defined in "
-        "the main Snakefile before including blast_asvs.smk."
+        f"Baseline DADA2 configuration {BASELINE_ID!r} "
+        "is not registered in DADA2_IDS."
     )
+
+
+# ============================================================
+# BLAST RETRIEVAL-DEPTH EXPERIMENT REGISTRY
+# ============================================================
 
 BLAST_RETRIEVAL_BASELINE = BLAST_RETRIEVAL_CONFIGS.get(
     BASELINE_ID,
@@ -99,7 +133,10 @@ if not BLAST_RETRIEVAL_BASELINE:
         "Missing baseline BLAST retrieval configuration."
     )
 
-if BLAST_RETRIEVAL_BASELINE["max_target_seqs"] != BLAST_MAX_TARGETS:
+if (
+    BLAST_RETRIEVAL_BASELINE["max_target_seqs"]
+    != BLAST_MAX_TARGETS
+):
     raise ValueError(
         "Mismatch between config.yml blast.max_target_seqs "
         "and experiments.yml baseline.blast_retrieval.max_target_seqs: "
@@ -107,23 +144,17 @@ if BLAST_RETRIEVAL_BASELINE["max_target_seqs"] != BLAST_MAX_TARGETS:
         f"{BLAST_RETRIEVAL_BASELINE['max_target_seqs']}"
     )
 
-BLAST_TASK = BLAST_CONFIG.get("task", "blastn")
 
-BLAST_OUTFMT = (
-    "6 qseqid sseqid pident length mismatch gapopen "
-    "qstart qend sstart send evalue bitscore "
-    "qlen slen qcovs stitle"
-)
-
-
-# ------------------------------------------------------------
-# Marker-specific BLAST database prefixes
-# ------------------------------------------------------------
+# ============================================================
+# MARKER-SPECIFIC BLAST DATABASE PREFIXES
+# ============================================================
 
 def build_blast_databases():
     """
     Build the marker-to-BLAST-database mapping from the
     centralized marker configuration.
+
+    Relative database paths are resolved against BASE_DIR.
     """
 
     databases = {}
@@ -148,27 +179,6 @@ def build_blast_databases():
 
 
 BLAST_DATABASES = build_blast_databases()
-# ------------------------------------------------------------
-# Baseline DADA2 configuration
-# ------------------------------------------------------------
-
-if "BASELINE_ID" not in globals():
-    raise ValueError(
-        "BASELINE_ID must be defined in the main Snakefile "
-        "before including blast_asvs.smk."
-    )
-
-if "DADA2_IDS" not in globals():
-    raise ValueError(
-        "DADA2_IDS must be defined in the main Snakefile "
-        "before including blast_asvs.smk."
-    )
-
-if BASELINE_ID not in DADA2_IDS:
-    raise ValueError(
-        f"Baseline DADA2 configuration {BASELINE_ID!r} "
-        "is not registered in DADA2_IDS."
-    )
 
 
 # ============================================================
@@ -181,7 +191,7 @@ def filtering_rep_seqs(wildcards):
     """
 
     return str(
-        RESULTS_ROOT
+        OFAT_RESULTS_ROOT
         / "filtering"
         / wildcards.marker
         / wildcards.dada2_id
@@ -190,19 +200,21 @@ def filtering_rep_seqs(wildcards):
         / "rep-seqs.fasta"
     )
 
+
 def blast_results_path(marker, dada2_id, filtering_id):
     """
     Return the BLAST output path for a Phase 1 filtering run.
     """
 
     return str(
-        RESULTS_ROOT
+        OFAT_RESULTS_ROOT
         / "blast"
         / marker
         / dada2_id
         / filtering_id
         / "blast_results.tsv"
     )
+
 
 def baseline_unfiltered_rep_seqs(marker, dada2_id):
     """
@@ -211,7 +223,7 @@ def baseline_unfiltered_rep_seqs(marker, dada2_id):
     """
 
     return str(
-        RESULTS_ROOT
+        OFAT_RESULTS_ROOT
         / "exports"
         / "dada2"
         / marker
@@ -228,13 +240,14 @@ def blast_unfiltered_baseline_results_path(marker, dada2_id):
     """
 
     return str(
-        RESULTS_ROOT
+        OFAT_RESULTS_ROOT
         / "blast"
         / marker
         / dada2_id
         / "unfiltered"
         / "blast_results.tsv"
     )
+
 
 def blast_unfiltered_retrieval_results_path(
     marker,
@@ -246,7 +259,7 @@ def blast_unfiltered_retrieval_results_path(
     """
 
     return str(
-        RESULTS_ROOT
+        OFAT_RESULTS_ROOT
         / "blast"
         / marker
         / BASELINE_ID
@@ -254,6 +267,7 @@ def blast_unfiltered_retrieval_results_path(
         / retrieval_id
         / "blast_results.tsv"
     )
+
 
 # ============================================================
 # BLAST TARGETS
@@ -313,6 +327,7 @@ BLAST_TARGETS = [
     *BLAST_RETRIEVAL_TARGETS,
 ]
 
+
 # ============================================================
 # VALIDATE CONFIGURATION
 # ============================================================
@@ -320,6 +335,16 @@ BLAST_TARGETS = [
 if not MARKERS:
     raise ValueError(
         "No markers are registered in config['markers']."
+    )
+
+if not DADA2_IDS:
+    raise ValueError(
+        "No DADA2 configurations are registered."
+    )
+
+if not FILTERING_IDS:
+    raise ValueError(
+        "No filtering configurations are registered."
     )
 
 missing_databases = [
@@ -344,10 +369,12 @@ for marker in MARKERS:
             f"Empty BLAST database path for marker: {marker}"
         )
 
+
 if BLAST_MAX_TARGETS < 1:
     raise ValueError(
         "blast.max_target_seqs must be at least 1."
     )
+
 if not BLAST_RETRIEVAL_SENSITIVITY_IDS:
     raise ValueError(
         "No BLAST retrieval-depth sensitivity experiments "
@@ -375,6 +402,8 @@ for retrieval_id in BLAST_RETRIEVAL_SENSITIVITY_IDS:
             f"Invalid max_target_seqs for BLAST retrieval "
             f"experiment '{retrieval_id}': {max_targets}"
         )
+
+
 if not BLAST_EVALUE:
     raise ValueError(
         "blast.evalue cannot be empty."
@@ -407,7 +436,7 @@ rule blast_asvs:
         )
 
     params:
-        database=lambda wc: MARKER_CONFIG[wc.marker]["ref_db"],
+        database=lambda wc: BLAST_DATABASES[wc.marker],
         evalue=BLAST_EVALUE,
         max_targets=BLAST_MAX_TARGETS,
         task=BLAST_TASK,
@@ -437,6 +466,16 @@ rule blast_asvs:
         marker="|".join(
             re.escape(x)
             for x in MARKERS
+        ),
+
+        dada2_id="|".join(
+            re.escape(x)
+            for x in DADA2_IDS
+        ),
+
+        filtering_id="|".join(
+            re.escape(x)
+            for x in FILTERING_IDS
         )
 
     shell:
@@ -516,7 +555,7 @@ rule blast_asvs:
 # Searches the representative sequences from each DADA2
 # configuration before Phase 1 ASV filtering.
 #
-# Uses baseline BLAST retrieval settings (500 targets).
+# Uses baseline BLAST retrieval settings.
 #
 # Runs once per:
 #   marker × DADA2 configuration
@@ -531,13 +570,13 @@ rule blast_unfiltered_baseline_asvs:
 
     output:
         results=(
-            str(RESULTS_ROOT)
+            str(OFAT_RESULTS_ROOT)
             + "/blast/{marker}/{dada2_id}/unfiltered/"
             + "blast_results.tsv"
         )
 
     params:
-        database=lambda wc: MARKER_CONFIG[wc.marker]["ref_db"],
+        database=lambda wc: BLAST_DATABASES[wc.marker],
         evalue=BLAST_EVALUE,
         max_targets=BLAST_MAX_TARGETS,
         task=BLAST_TASK,
@@ -646,6 +685,7 @@ rule blast_unfiltered_baseline_asvs:
         echo "Output: {output.results:q}" >> {log:q}
         """
 
+
 # ============================================================
 # BLAST UNFILTERED BASELINE RETRIEVAL-DEPTH SENSITIVITY
 #
@@ -657,7 +697,7 @@ rule blast_unfiltered_baseline_asvs:
 # Runs once per:
 #   marker × BLAST retrieval-depth sensitivity experiment
 #
-# The baseline retrieval output (500 targets) is generated by
+# The baseline retrieval output is generated by
 # blast_unfiltered_baseline_asvs and is not repeated here.
 # ============================================================
 
@@ -670,7 +710,7 @@ rule blast_unfiltered_retrieval_asvs:
 
     output:
         results=str(
-            RESULTS_ROOT
+            OFAT_RESULTS_ROOT
             / "blast"
             / "{marker}"
             / BASELINE_ID
@@ -680,7 +720,7 @@ rule blast_unfiltered_retrieval_asvs:
         )
 
     params:
-        database=lambda wc: MARKER_CONFIG[wc.marker]["ref_db"],
+        database=lambda wc: BLAST_DATABASES[wc.marker],
         evalue=BLAST_EVALUE,
         max_targets=lambda wc: (
             BLAST_RETRIEVAL_CONFIGS[
@@ -717,6 +757,7 @@ rule blast_unfiltered_retrieval_asvs:
             re.escape(x)
             for x in MARKERS
         ),
+
         retrieval_id="|".join(
             re.escape(x)
             for x in BLAST_RETRIEVAL_SENSITIVITY_IDS
@@ -792,7 +833,6 @@ rule blast_unfiltered_retrieval_asvs:
 
         echo "Output: {output.results:q}" >> {log:q}
         """
-
 
 
 # ============================================================

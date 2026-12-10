@@ -1,4 +1,3 @@
-
 # ============================================================
 # TAXONOMY ARTIFACT GENERATION
 #
@@ -19,41 +18,53 @@
 # BRANCH 2: UNFILTERED BASELINE TAXONOMY
 #
 #   marker
-#   × baseline DADA2
-#   × baseline BLAST retrieval (500)
+#   × DADA2 configuration
+#   × baseline BLAST retrieval
 #   × baseline taxonomy
 #
 # BRANCH 3: UNFILTERED RETRIEVAL-DEPTH × TAXONOMY FACTORIAL
 #
 #   marker
 #   × baseline DADA2
-#   × BLAST retrieval sensitivity (1000, 5000)
+#   × BLAST retrieval sensitivity
 #   × taxonomy experiment
 #
-# Uses the same baseline DADA2 representative sequences at
-# every retrieval depth.
+# STANDARDIZED OUTPUT STRUCTURE
 #
-# Crosses retrieval depth with every taxonomy threshold
-# configuration, allowing retrieval-depth effects,
-# taxonomy-threshold effects, and their interaction
-# to be evaluated.
+# Filtered:
+#   results/ofat/taxonomy/{marker}/{dada2_id}/
+#       {filtering_id}/{taxonomy_id}/
+#
+# Unfiltered baseline:
+#   results/ofat/taxonomy/{marker}/{dada2_id}/
+#       unfiltered/{taxonomy_id}/
+#
+# Unfiltered retrieval sensitivity:
+#   results/ofat/taxonomy/{marker}/baseline/unfiltered/
+#       {retrieval_id}/{taxonomy_id}/
 # ============================================================
 
 import re
 from pathlib import Path
 
 
+
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-TAXONOMY_RESULTS_ROOT = Path(RESULTS_ROOT)
+# All taxonomy artifacts and their upstream OFAT inputs
+# belong to the OFAT results directory.
+
+TAXONOMY_RESULTS_ROOT = Path(OFAT_RESULTS_ROOT)
+
+# Logs are routed centrally according to EXPERIMENT_MODE.
 TAXONOMY_LOGS_ROOT = Path(LOGS_ROOT)
 
+# Taxonomy filtering is a shared operation used by the
+# OFAT and stringency workflows.
 TAXONOMY_SCRIPT = (
-    Path(BASE_DIR)
-    / "workflow"
-    / "scripts"
+    Path(SHARED_SCRIPTS_DIR)
     / "apply_taxonomy_filters.py"
 )
 
@@ -85,7 +96,6 @@ if missing_registry_names:
         + ", ".join(missing_registry_names)
     )
 
-
 if not DADA2_IDS:
     raise ValueError("No DADA2 configurations are registered.")
 
@@ -114,7 +124,6 @@ TAXONOMY_REQUIRED_PARAMETERS = {
     "max_evalue",
 }
 
-
 if set(TAXONOMY_IDS) != set(TAXONOMY_CONFIGS):
     raise ValueError(
         "TAXONOMY_IDS and TAXONOMY_CONFIGS contain different "
@@ -124,7 +133,6 @@ if set(TAXONOMY_IDS) != set(TAXONOMY_CONFIGS):
         f"configurations without IDs: "
         f"{sorted(set(TAXONOMY_CONFIGS) - set(TAXONOMY_IDS))}"
     )
-
 
 for taxonomy_id in TAXONOMY_IDS:
 
@@ -199,7 +207,6 @@ if set(BLAST_RETRIEVAL_IDS) != set(BLAST_RETRIEVAL_CONFIGS):
         "contain different experiment IDs."
     )
 
-
 for retrieval_id in BLAST_RETRIEVAL_SENSITIVITY_IDS:
 
     if retrieval_id not in BLAST_RETRIEVAL_CONFIGS:
@@ -241,11 +248,9 @@ TAXONOMY_FILTER_RUNS = [
     for taxonomy_id in TAXONOMY_IDS
 ]
 
-
 TAXONOMY_FILTER_VALID_RUNS = set(
     TAXONOMY_FILTER_RUNS
 )
-
 
 if len(TAXONOMY_FILTER_VALID_RUNS) != len(TAXONOMY_FILTER_RUNS):
     raise ValueError(
@@ -359,6 +364,114 @@ def taxonomy_unassigned_path(
 
 
 # ============================================================
+# UNFILTERED BASELINE OUTPUT PATHS
+#
+# Standardized structure:
+#
+# results/taxonomy/{marker}/{dada2_id}/unfiltered/baseline/
+# ============================================================
+
+def taxonomy_unfiltered_baseline_output_dir(
+    marker,
+    dada2_id,
+    taxonomy_id
+):
+    return (
+        TAXONOMY_RESULTS_ROOT
+        / "taxonomy"
+        / marker
+        / dada2_id
+        / "unfiltered"
+        / taxonomy_id
+    )
+
+
+def taxonomy_unfiltered_baseline_assignments_path(
+    marker,
+    dada2_id,
+    taxonomy_id
+):
+    return str(
+        taxonomy_unfiltered_baseline_output_dir(
+            marker,
+            dada2_id,
+            taxonomy_id
+        )
+        / "taxonomy_assignments.tsv"
+    )
+
+
+def taxonomy_unfiltered_baseline_summary_path(
+    marker,
+    dada2_id,
+    taxonomy_id
+):
+    return str(
+        taxonomy_unfiltered_baseline_output_dir(
+            marker,
+            dada2_id,
+            taxonomy_id
+        )
+        / "taxonomy_summary.tsv"
+    )
+
+
+# ============================================================
+# UNFILTERED RETRIEVAL-DEPTH OUTPUT PATHS
+#
+# Standardized structure:
+#
+# results/taxonomy/{marker}/baseline/unfiltered/
+#     {retrieval_id}/{taxonomy_id}/
+# ============================================================
+
+def taxonomy_unfiltered_retrieval_output_dir(
+    marker,
+    retrieval_id,
+    taxonomy_id
+):
+    return (
+        TAXONOMY_RESULTS_ROOT
+        / "taxonomy"
+        / marker
+        / BASELINE_ID
+        / "unfiltered"
+        / retrieval_id
+        / taxonomy_id
+    )
+
+
+def taxonomy_unfiltered_retrieval_assignments_path(
+    marker,
+    retrieval_id,
+    taxonomy_id
+):
+    return str(
+        taxonomy_unfiltered_retrieval_output_dir(
+            marker,
+            retrieval_id,
+            taxonomy_id
+        )
+        / "taxonomy_assignments.tsv"
+    )
+
+
+def taxonomy_unfiltered_retrieval_summary_path(
+    marker,
+    retrieval_id,
+    taxonomy_id
+):
+    return str(
+        taxonomy_unfiltered_retrieval_output_dir(
+            marker,
+            retrieval_id,
+            taxonomy_id
+        )
+        / "taxonomy_summary.tsv"
+    )
+
+
+# ============================================================
 # FILTERED FACTORIAL INPUT PATHS
 # ============================================================
 
@@ -388,11 +501,14 @@ def taxonomy_fasta_input(wildcards):
 # ============================================================
 # UNFILTERED BASELINE INPUT PATHS
 #
-# Generate an unfiltered taxonomy reference for every DADA2
-# configuration using baseline BLAST retrieval.
+# One baseline BLAST result and representative-sequence
+# FASTA for each DADA2 configuration.
 # ============================================================
 
-def taxonomy_unfiltered_baseline_blast_input(marker, dada2_id):
+def taxonomy_unfiltered_baseline_blast_input(
+    marker,
+    dada2_id
+):
     return str(
         TAXONOMY_RESULTS_ROOT
         / "blast"
@@ -403,7 +519,10 @@ def taxonomy_unfiltered_baseline_blast_input(marker, dada2_id):
     )
 
 
-def taxonomy_unfiltered_baseline_fasta_input(marker, dada2_id):
+def taxonomy_unfiltered_baseline_fasta_input(
+    marker,
+    dada2_id
+):
     return str(
         TAXONOMY_RESULTS_ROOT
         / "exports"
@@ -413,6 +532,7 @@ def taxonomy_unfiltered_baseline_fasta_input(marker, dada2_id):
         / "rep-seqs"
         / "dna-sequences.fasta"
     )
+
 
 # ============================================================
 # UNFILTERED RETRIEVAL-DEPTH INPUT PATHS
@@ -453,7 +573,6 @@ TAXONOMY_FILTERED_TARGETS = [
     in TAXONOMY_FILTER_RUNS
 ]
 
-
 TAXONOMY_FILTERED_SUMMARY_TARGETS = [
     taxonomy_summary_path(
         marker,
@@ -470,118 +589,55 @@ TAXONOMY_FILTERED_SUMMARY_TARGETS = [
 # ============================================================
 # TARGETS: UNFILTERED BASELINE TAXONOMY
 #
-# One unfiltered reference per:
+# One unfiltered taxonomy reference per:
 #
 #   marker × DADA2 configuration
 #
 # Uses baseline BLAST retrieval and baseline taxonomy
 # thresholds.
-#
-# The baseline DADA2 reference retains its existing path:
-#
-# results/taxonomy/{marker}/baseline/unfiltered/baseline/
 # ============================================================
 
 TAXONOMY_UNFILTERED_BASELINE_TARGETS = [
-    taxonomy_assignments_path(
+    taxonomy_unfiltered_baseline_assignments_path(
         marker,
         dada2_id,
-        "unfiltered",
         BASELINE_ID
     )
     for marker in MARKERS
     for dada2_id in DADA2_IDS
 ]
-
 
 TAXONOMY_UNFILTERED_BASELINE_SUMMARY_TARGETS = [
-    taxonomy_summary_path(
+    taxonomy_unfiltered_baseline_summary_path(
         marker,
         dada2_id,
-        "unfiltered",
         BASELINE_ID
     )
     for marker in MARKERS
     for dada2_id in DADA2_IDS
 ]
+
 
 # ============================================================
 # TARGETS: UNFILTERED RETRIEVAL-DEPTH TAXONOMY
-#
-# Output path:
-#
-# results/taxonomy/{marker}/baseline/unfiltered/
-#     {retrieval_id}/baseline/
-#
-# The existing baseline assignment path is intentionally
-# retained separately:
-#
-# results/taxonomy/{marker}/baseline/unfiltered/baseline/
 # ============================================================
-
-def taxonomy_unfiltered_retrieval_output_dir(
-    marker,
-    retrieval_id,
-    taxonomy_id,
-):
-    return (
-        TAXONOMY_RESULTS_ROOT
-        / "taxonomy"
-        / marker
-        / BASELINE_ID
-        / "unfiltered"
-        / retrieval_id
-        / taxonomy_id
-    )
-
-
-def taxonomy_unfiltered_retrieval_assignments_path(
-    marker,
-    retrieval_id,
-    taxonomy_id,
-):
-    return (
-        taxonomy_unfiltered_retrieval_output_dir(
-            marker,
-            retrieval_id,
-            taxonomy_id,
-        )
-        / "taxonomy_assignments.tsv"
-    )
-
-
-def taxonomy_unfiltered_retrieval_summary_path(
-    marker,
-    retrieval_id,
-    taxonomy_id,
-):
-    return str(
-        taxonomy_unfiltered_retrieval_output_dir(
-            marker,
-            retrieval_id,
-            taxonomy_id,
-        )
-        / "taxonomy_summary.tsv"
-    )
-
 
 TAXONOMY_UNFILTERED_RETRIEVAL_TARGETS = [
     taxonomy_unfiltered_retrieval_assignments_path(
         marker,
         retrieval_id,
-        taxonomy_id,
+        taxonomy_id
     )
     for marker in MARKERS
     for retrieval_id in BLAST_RETRIEVAL_SENSITIVITY_IDS
     for taxonomy_id in TAXONOMY_IDS
 ]
 
-
 TAXONOMY_UNFILTERED_RETRIEVAL_SUMMARY_TARGETS = [
     taxonomy_unfiltered_retrieval_summary_path(
         marker,
         retrieval_id,
-        taxonomy_id,
+        taxonomy_id
     )
     for marker in MARKERS
     for retrieval_id in BLAST_RETRIEVAL_SENSITIVITY_IDS
@@ -598,7 +654,6 @@ TAXONOMY_TARGETS = (
     + TAXONOMY_UNFILTERED_BASELINE_TARGETS
     + TAXONOMY_UNFILTERED_RETRIEVAL_TARGETS
 )
-
 
 TAXONOMY_SUMMARY_TARGETS = (
     TAXONOMY_FILTERED_SUMMARY_TARGETS
@@ -622,25 +677,21 @@ rule assign_taxonomy:
             + "/taxonomy/{marker}/{dada2_id}/{filtering_id}/"
             + "{taxonomy_id}/taxonomy_assignments.tsv"
         ),
-
         hit_details=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/{filtering_id}/"
             + "{taxonomy_id}/taxonomy_hit_details.tsv"
         ),
-
         summary=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/{filtering_id}/"
             + "{taxonomy_id}/taxonomy_summary.tsv"
         ),
-
         rank_summary=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/{filtering_id}/"
             + "{taxonomy_id}/taxonomy_rank_summary.tsv"
         ),
-
         unassigned=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/{filtering_id}/"
@@ -656,30 +707,25 @@ rule assign_taxonomy:
                 wc.taxonomy_id
             )
         ),
-
         min_identity=lambda wc: (
             TAXONOMY_CONFIGS[
                 wc.taxonomy_id
             ]["min_identity"]
         ),
-
         min_coverage=lambda wc: (
             TAXONOMY_CONFIGS[
                 wc.taxonomy_id
             ]["min_query_coverage"]
         ),
-
         max_evalue=lambda wc: (
             TAXONOMY_CONFIGS[
                 wc.taxonomy_id
             ]["max_evalue"]
         ),
-
         bitscore_tolerance=config.get(
             "taxonomy_bitscore_tolerance",
             0
         ),
-
         identity_tolerance=config.get(
             "taxonomy_identity_tolerance",
             0
@@ -711,17 +757,14 @@ rule assign_taxonomy:
             re.escape(x)
             for x in MARKERS
         ),
-
         dada2_id="|".join(
             re.escape(x)
             for x in DADA2_IDS
         ),
-
         filtering_id="|".join(
             re.escape(x)
             for x in FILTERING_IDS
         ),
-
         taxonomy_id="|".join(
             re.escape(x)
             for x in TAXONOMY_IDS
@@ -766,13 +809,13 @@ rule assign_taxonomy:
 # Generates one unfiltered taxonomy reference per DADA2
 # configuration.
 #
-# All references use:
-#   - The corresponding DADA2 representative sequences
+# Uses:
+#   - Corresponding DADA2 representative sequences
 #   - Baseline BLAST retrieval
 #   - Baseline taxonomy thresholds
 #
-# This allows ASV filtering effects to be evaluated against
-# the matching unfiltered ASV universe for each DADA2 run.
+# Output:
+#   taxonomy/{marker}/{dada2_id}/unfiltered/baseline/
 # ============================================================
 
 rule assign_unfiltered_baseline_taxonomy:
@@ -784,7 +827,7 @@ rule assign_unfiltered_baseline_taxonomy:
         fasta=lambda wc: taxonomy_unfiltered_baseline_fasta_input(
             wc.marker,
             wc.dada2_id
-        ),
+        )
 
     output:
         assignments=(
@@ -794,7 +837,6 @@ rule assign_unfiltered_baseline_taxonomy:
             + BASELINE_ID
             + "/taxonomy_assignments.tsv"
         ),
-
         hit_details=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/"
@@ -802,7 +844,6 @@ rule assign_unfiltered_baseline_taxonomy:
             + BASELINE_ID
             + "/taxonomy_hit_details.tsv"
         ),
-
         summary=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/"
@@ -810,7 +851,6 @@ rule assign_unfiltered_baseline_taxonomy:
             + BASELINE_ID
             + "/taxonomy_summary.tsv"
         ),
-
         rank_summary=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/"
@@ -818,7 +858,6 @@ rule assign_unfiltered_baseline_taxonomy:
             + BASELINE_ID
             + "/taxonomy_rank_summary.tsv"
         ),
-
         unassigned=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/{dada2_id}/"
@@ -829,31 +868,25 @@ rule assign_unfiltered_baseline_taxonomy:
 
     params:
         outdir=lambda wc: str(
-            taxonomy_output_dir(
+            taxonomy_unfiltered_baseline_output_dir(
                 wc.marker,
                 wc.dada2_id,
-                "unfiltered",
                 BASELINE_ID
             )
         ),
-
         min_identity=TAXONOMY_CONFIGS[
             BASELINE_ID
         ]["min_identity"],
-
         min_coverage=TAXONOMY_CONFIGS[
             BASELINE_ID
         ]["min_query_coverage"],
-
         max_evalue=TAXONOMY_CONFIGS[
             BASELINE_ID
         ]["max_evalue"],
-
         bitscore_tolerance=config.get(
             "taxonomy_bitscore_tolerance",
             0
         ),
-
         identity_tolerance=config.get(
             "taxonomy_identity_tolerance",
             0
@@ -884,7 +917,6 @@ rule assign_unfiltered_baseline_taxonomy:
             re.escape(x)
             for x in MARKERS
         ),
-
         dada2_id="|".join(
             re.escape(x)
             for x in DADA2_IDS
@@ -922,13 +954,16 @@ rule assign_unfiltered_baseline_taxonomy:
             > {log:q} 2>&1
         """
 
+
 # ============================================================
 # RULE: UNFILTERED RETRIEVAL-DEPTH TAXONOMY ASSIGNMENT
 #
 # Uses the same baseline DADA2 representative sequences and
-# baseline taxonomy thresholds for every retrieval depth.
+# crosses retrieval depth with every taxonomy configuration.
 #
-# This isolates the effect of BLAST retrieval depth.
+# Output:
+#   taxonomy/{marker}/baseline/unfiltered/
+#       {retrieval_id}/{taxonomy_id}/
 # ============================================================
 
 rule assign_unfiltered_retrieval_taxonomy:
@@ -944,7 +979,6 @@ rule assign_unfiltered_retrieval_taxonomy:
             + "/unfiltered/{retrieval_id}/{taxonomy_id}/"
             + "taxonomy_assignments.tsv"
         ),
-
         hit_details=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/"
@@ -952,7 +986,6 @@ rule assign_unfiltered_retrieval_taxonomy:
             + "/unfiltered/{retrieval_id}/{taxonomy_id}/"
             + "taxonomy_hit_details.tsv"
         ),
-
         summary=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/"
@@ -960,7 +993,6 @@ rule assign_unfiltered_retrieval_taxonomy:
             + "/unfiltered/{retrieval_id}/{taxonomy_id}/"
             + "taxonomy_summary.tsv"
         ),
-
         rank_summary=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/"
@@ -968,7 +1000,6 @@ rule assign_unfiltered_retrieval_taxonomy:
             + "/unfiltered/{retrieval_id}/{taxonomy_id}/"
             + "taxonomy_rank_summary.tsv"
         ),
-
         unassigned=(
             str(TAXONOMY_RESULTS_ROOT)
             + "/taxonomy/{marker}/"
@@ -985,30 +1016,30 @@ rule assign_unfiltered_retrieval_taxonomy:
                 wc.taxonomy_id
             )
         ),
-
         min_identity=lambda wc: (
-            TAXONOMY_CONFIGS[wc.taxonomy_id]["min_identity"]
+            TAXONOMY_CONFIGS[
+                wc.taxonomy_id
+            ]["min_identity"]
         ),
-
         min_coverage=lambda wc: (
-            TAXONOMY_CONFIGS[wc.taxonomy_id]["min_query_coverage"]
+            TAXONOMY_CONFIGS[
+                wc.taxonomy_id
+            ]["min_query_coverage"]
         ),
-
         max_evalue=lambda wc: (
-            TAXONOMY_CONFIGS[wc.taxonomy_id]["max_evalue"]
+            TAXONOMY_CONFIGS[
+                wc.taxonomy_id
+            ]["max_evalue"]
         ),
-
         max_target_seqs=lambda wc: (
             BLAST_RETRIEVAL_CONFIGS[
                 wc.retrieval_id
             ]["max_target_seqs"]
         ),
-
         bitscore_tolerance=config.get(
             "taxonomy_bitscore_tolerance",
             0
         ),
-
         identity_tolerance=config.get(
             "taxonomy_identity_tolerance",
             0
@@ -1041,12 +1072,10 @@ rule assign_unfiltered_retrieval_taxonomy:
             re.escape(x)
             for x in MARKERS
         ),
-
         retrieval_id="|".join(
             re.escape(x)
             for x in BLAST_RETRIEVAL_SENSITIVITY_IDS
         ),
-
         taxonomy_id="|".join(
             re.escape(x)
             for x in TAXONOMY_IDS
@@ -1124,13 +1153,23 @@ print(
     "BLAST retrieval sensitivity experiments:",
     len(BLAST_RETRIEVAL_SENSITIVITY_IDS)
 )
-print("Filtered factorial assignments:",
-      TAXONOMY_FILTERED_ASSIGNMENT_COUNT)
-print("Unfiltered baseline assignments:",
-      TAXONOMY_UNFILTERED_BASELINE_COUNT)
-print("Unfiltered retrieval-depth × taxonomy assignments:",
-      TAXONOMY_UNFILTERED_RETRIEVAL_COUNT)
-print("Total taxonomy assignments:",
-      TAXONOMY_TOTAL_ASSIGNMENT_COUNT)
-print("Baseline taxonomy parameters:",
-      TAXONOMY_CONFIGS[BASELINE_ID])
+print(
+    "Filtered factorial assignments:",
+    TAXONOMY_FILTERED_ASSIGNMENT_COUNT
+)
+print(
+    "Unfiltered baseline assignments:",
+    TAXONOMY_UNFILTERED_BASELINE_COUNT
+)
+print(
+    "Unfiltered retrieval-depth × taxonomy assignments:",
+    TAXONOMY_UNFILTERED_RETRIEVAL_COUNT
+)
+print(
+    "Total taxonomy assignments:",
+    TAXONOMY_TOTAL_ASSIGNMENT_COUNT
+)
+print(
+    "Baseline taxonomy parameters:",
+    TAXONOMY_CONFIGS[BASELINE_ID]
+)

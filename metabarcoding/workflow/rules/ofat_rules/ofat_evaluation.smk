@@ -1,4 +1,3 @@
-
 # ============================================================
 # EVALUATION WORKFLOW — SCHEMA V3
 # ============================================================
@@ -41,15 +40,16 @@
 
 from pathlib import Path
 import re
-import shlex
-
 
 # ============================================================
 # SHARED PATHS AND CONFIGURATION
 # ============================================================
 
-EVALUATION_RESULTS_ROOT = RESULTS_ROOT
-EVALUATION_LOGS_ROOT = LOGS_ROOT
+# All evaluation artifacts belong to the OFAT results branch.
+EVALUATION_RESULTS_ROOT = Path(OFAT_RESULTS_ROOT)
+
+# Logs resolve to logs/ofat/ through the central LOGS_ROOT.
+EVALUATION_LOGS_ROOT = Path(LOGS_ROOT)
 
 EVALUATION_RESULTS_DIR = (
     EVALUATION_RESULTS_ROOT / "evaluation"
@@ -59,16 +59,16 @@ EVALUATION_LOG_DIR = (
     EVALUATION_LOGS_ROOT / "evaluation"
 )
 
-EVALUATION_SCRIPT_DIR = (
-    Path(BASE_DIR) / "workflow" / "scripts"
-)
+# OFAT evaluation scripts have their own directory and
+# use the ofat_ filename prefix.
+EVALUATION_SCRIPT_DIR = Path(OFAT_SCRIPTS_DIR)
 
 EVALUATION_CONFIG_FILE = (
     Path(BASE_DIR) / "config" / "config.yml"
 )
 
 EVALUATION_EXPERIMENTS_FILE = (
-    Path(BASE_DIR) / "config" / "experiments.yml"
+    Path(BASE_DIR) / "config" / "ofat_experiments.yml"
 )
 
 EVALUATION_METADATA_FILE = Path(METADATA_FILE)
@@ -90,6 +90,7 @@ EVALUATION_BASELINE_ID = BASELINE_ID
 EVALUATION_REPLICATE_MANIFEST = Path(REPLICATE_MANIFEST)
 
 EVALUATION_EXPECTED_MOCK_FILE = Path(MOCK_EXPECTED)
+
 
 
 # ============================================================
@@ -391,6 +392,15 @@ def evaluation_taxonomy_assignments(
     filtering_id,
     taxonomy_id,
 ):
+    """
+    Return filtered taxonomy assignments.
+
+    Structure:
+        taxonomy/{marker}/{dada2_id}/
+            {filtering_id}/{taxonomy_id}/
+                taxonomy_assignments.tsv
+    """
+
     return (
         TAXONOMY_RESULTS_DIR
         / marker
@@ -406,11 +416,14 @@ def evaluation_unfiltered_taxonomy_assignments(
     dada2_id,
 ):
     """
-    Baseline-threshold taxonomy assignments from unfiltered
-    representative sequences for the specified DADA2 run.
+    Return baseline-threshold taxonomy assignments from
+    unfiltered representative sequences for the specified
+    DADA2 configuration.
 
-    Path:
-        taxonomy/{marker}/{dada2_id}/unfiltered/baseline/
+    Structure:
+        taxonomy/{marker}/{dada2_id}/
+            unfiltered/{baseline_id}/
+                taxonomy_assignments.tsv
     """
 
     return (
@@ -427,8 +440,9 @@ def evaluation_unfiltered_taxonomy_assignments(
 # 1. DADA2 PARAMETER SENSITIVITY
 # ============================================================
 
+# DADA2 parameter sensitivity
 EVALUATE_DADA2_SCRIPT = (
-    EVALUATION_SCRIPT_DIR / "evaluate_dada2.py"
+    EVALUATION_SCRIPT_DIR / "ofat_evaluate_dada2.py"
 )
 
 EVALUATION_DADA2_RESULTS_DIR = (
@@ -439,7 +453,9 @@ EVALUATION_DADA2_LOG_DIR = (
     EVALUATION_LOG_DIR / "dada2"
 )
 
+
 # Expected DADA2 evaluation tables
+
 DADA2_EVALUATION_TABLES = [
     "run_summary.tsv",
     "sample_metrics.tsv",
@@ -455,10 +471,16 @@ DADA2_EVALUATION_TABLES = [
 
 
 # Explicit DADA2 evaluation targets
+
 EVALUATION_DADA2_TARGETS = [
     str(EVALUATION_DADA2_RESULTS_DIR / filename)
     for filename in DADA2_EVALUATION_TABLES
 ]
+
+
+# ------------------------------------------------------------
+# DADA2 feature-table dependencies
+# ------------------------------------------------------------
 
 EVALUATION_DADA2_FEATURE_TABLES = [
     str(evaluation_dada2_feature_table(marker, dada2_id))
@@ -466,14 +488,56 @@ EVALUATION_DADA2_FEATURE_TABLES = [
     for dada2_id in DADA2_IDS
 ]
 
+
+# ------------------------------------------------------------
+# DADA2 representative-sequence dependencies
+# ------------------------------------------------------------
+
 EVALUATION_DADA2_REP_SEQS = [
     str(evaluation_dada2_rep_seqs(marker, dada2_id))
     for marker in MARKERS
     for dada2_id in DADA2_IDS
 ]
 
+
+# ------------------------------------------------------------
+# DADA2 denoising-statistics dependencies
+# ------------------------------------------------------------
+
 EVALUATION_DADA2_STATS = [
     str(evaluation_dada2_stats(marker, dada2_id))
+    for marker in MARKERS
+    for dada2_id in DADA2_IDS
+]
+
+
+# ------------------------------------------------------------
+# UNFILTERED BASELINE TAXONOMY DEPENDENCIES
+# ------------------------------------------------------------
+#
+# These files are read internally by evaluate_dada2.py.
+#
+# They must therefore be declared as Snakemake inputs even
+# though they are not passed as individual command-line
+# arguments.
+#
+# This ensures that all marker × DADA2 combinations have
+# their corresponding unfiltered baseline taxonomy
+# assignments before DADA2 evaluation begins.
+#
+# Structure:
+#   results/taxonomy/{marker}/{dada2_id}/
+#       unfiltered/{baseline_id}/taxonomy_assignments.tsv
+#
+# ------------------------------------------------------------
+
+EVALUATION_DADA2_TAXONOMY_ASSIGNMENTS = [
+    str(
+        evaluation_unfiltered_taxonomy_assignments(
+            marker,
+            dada2_id,
+        )
+    )
     for marker in MARKERS
     for dada2_id in DADA2_IDS
 ]
@@ -484,9 +548,14 @@ rule evaluate_dada2:
         config=str(EVALUATION_CONFIG_FILE),
         experiments=str(EVALUATION_EXPERIMENTS_FILE),
         script=str(EVALUATE_DADA2_SCRIPT),
+
         feature_tables=EVALUATION_DADA2_FEATURE_TABLES,
         rep_seqs=EVALUATION_DADA2_REP_SEQS,
-        denoising_stats=EVALUATION_DADA2_STATS
+        denoising_stats=EVALUATION_DADA2_STATS,
+
+        taxonomy_assignments=(
+            EVALUATION_DADA2_TAXONOMY_ASSIGNMENTS
+        )
 
     output:
         run_summary=str(
@@ -558,6 +627,7 @@ rule evaluate_dada2:
             > {log:q} 2>&1
         """
 
+
 # ============================================================
 # 2. ASV FILTER SENSITIVITY
 # ============================================================
@@ -588,8 +658,9 @@ rule evaluate_dada2:
 #
 # ============================================================
 
+# ASV filtering sensitivity
 EVALUATE_ASV_FILTERS_SCRIPT = (
-    EVALUATION_SCRIPT_DIR / "evaluate_asv_filters.py"
+    EVALUATION_SCRIPT_DIR / "ofat_evaluate_asv_filters.py"
 )
 
 EVALUATION_ASV_FILTERS_RESULTS_DIR = (
@@ -602,6 +673,7 @@ EVALUATION_ASV_FILTERS_LOG_DIR = (
 
 
 # Expected ASV filtering evaluation tables
+
 ASV_FILTERS_EVALUATION_TABLES = [
     "asv_metrics.tsv",
     "filtering_summary.tsv",
@@ -618,6 +690,7 @@ ASV_FILTERS_EVALUATION_TABLES = [
 
 
 # Explicit ASV filtering evaluation targets
+
 EVALUATION_ASV_FILTERS_TARGETS = expand(
     [
         str(
@@ -915,9 +988,9 @@ rule evaluate_asv_filters:
 # 3. BLAST RETRIEVAL-DEPTH SENSITIVITY
 # ============================================================
 
+# BLAST retrieval-depth sensitivity
 EVALUATE_BLAST_RETRIEVAL_SCRIPT = (
-    EVALUATION_SCRIPT_DIR
-    / "evaluate_blast_retrieval.py"
+    EVALUATION_SCRIPT_DIR / "ofat_evaluate_blast_retrieval.py"
 )
 
 EVALUATION_BLAST_RETRIEVAL_RESULTS_DIR = (
@@ -1067,6 +1140,7 @@ rule evaluate_blast_retrieval:
             > {log:q} 2>&1
         """
 
+
 # ============================================================
 # 4. TAXONOMY PARAMETER SENSITIVITY
 # ============================================================
@@ -1092,9 +1166,10 @@ rule evaluate_blast_retrieval:
 #
 # ============================================================
 
+# Taxonomy parameter sensitivity
 EVALUATE_TAXONOMY_SCRIPT = (
     EVALUATION_SCRIPT_DIR
-    / "evaluate_taxonomic_filtering.py"
+    / "ofat_evaluate_taxonomic_filtering.py"
 )
 
 EVALUATION_TAXONOMY_RESULTS_DIR = (
@@ -1109,6 +1184,7 @@ EVALUATION_TAXONOMY_LOG_DIR = (
 
 
 # Expected evaluation tables
+
 TAXONOMY_EVALUATION_TABLES = [
     "taxonomy_run_summary.tsv",
     "taxonomic_rank_summary.tsv",
@@ -1119,6 +1195,7 @@ TAXONOMY_EVALUATION_TABLES = [
 
 
 # Explicit evaluation targets
+
 EVALUATION_TAXONOMY_TARGETS = expand(
     str(
         EVALUATION_TAXONOMY_RESULTS_DIR
@@ -1134,6 +1211,9 @@ def evaluation_taxonomy_arguments(marker):
     """
     Construct individual taxonomy result and threshold
     arguments for every registered taxonomy configuration.
+
+    These are the baseline-DADA2, baseline-filtered taxonomy
+    assignments used to isolate taxonomy-threshold effects.
     """
 
     arguments = []
@@ -1287,6 +1367,8 @@ EVALUATION_MODULE_TARGETS = [
     *EVALUATION_TAXONOMY_TARGETS,
 
 ]
+
+
 # ============================================================
 # END EVALUATION WORKFLOW
 # ============================================================

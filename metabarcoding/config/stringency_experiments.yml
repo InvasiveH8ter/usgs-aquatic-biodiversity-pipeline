@@ -1,0 +1,192 @@
+
+# ============================================================
+# STRINGENCY EXPERIMENT CONFIGURATION
+# ============================================================
+#
+# Purpose:
+#   Compare three coordinated, complete parameter profiles:
+#       permissive
+#       medium
+#       strict
+#
+# This configuration is intentionally separate from
+# config/experiments.yml, which remains the OFAT configuration.
+#
+# IMPORTANT:
+#   The permissive and strict thresholds have not yet been
+#   finalized. Their null values are deliberate placeholders.
+#   Replace them with scientifically selected numeric values
+#   before running the stringency workflow.
+#
+#   The current OFAT baseline is used as the initial medium
+#   reference. Confirm that this is the desired middle profile
+#   before interpreting the stringency comparison.
+#
+#   BLAST retrieval is held constant across profiles at 500
+#   target sequences to avoid adding another varying stage.
+#
+# ============================================================
+
+schema_version: 1
+
+design_type: stringency
+
+# The middle profile is the reference profile for comparisons.
+baseline_id: permissive
+
+
+# ============================================================
+# FIXED CONFIGURATION
+# ============================================================
+#
+# These settings are shared by all three profiles.
+# BLAST retrieval is intentionally not varied in this design.
+#
+fixed:
+  blast_retrieval:
+    max_target_seqs: 500
+
+
+# ============================================================
+# STRINGENCY PROFILES
+# ============================================================
+#
+# Each profile must provide a complete configuration for every
+# variable stage. Do not omit parameters when finalizing values.
+#
+# Expected general direction:
+#
+#   DADA2:
+#     More permissive max_ee values allow more expected errors.
+#     Lower max_ee values are more stringent.
+#
+#   ASV filtering:
+#     Higher minimum read/prevalence thresholds generally
+#     retain fewer ASVs.
+#     The direction and interpretation of ntc_multiplier
+#     should be confirmed against the implemented filtering
+#     logic before assigning profile values.
+#
+#   Taxonomy:
+#     Higher identity and query-coverage thresholds are more
+#     stringent.
+#     max_evalue should be selected consistently with the
+#     intended evidence threshold.
+#
+# All values below are complete parameter sets. The null
+# entries in permissive and strict are intentional TODOs.
+# ============================================================
+
+profiles:
+
+  # ----------------------------------------------------------
+  # PERMISSIVE
+  # ----------------------------------------------------------
+  #
+  # Intended to retain a broader set of reads, ASVs, and
+  # taxonomic assignments than the medium and strict profiles.
+  #
+  - experiment_id: permissive
+
+    dada2:
+      max_ee_f: 3       # TODO: finalize
+      max_ee_r: 3       # TODO: finalize
+      trunc_q: 1        # TODO: finalize
+
+    filtering:
+      min_reads: 1          # TODO: finalize
+      min_samples: 1        # TODO: finalize
+      sample_min_reads: 1   # TODO: finalize
+      ntc_multiplier: 1     # TODO: verify direction, then finalize
+
+    taxonomy:
+      min_identity: 97          # TODO: finalize
+      min_query_coverage: 70    # TODO: finalize
+      max_evalue: 1.0e-20            # TODO: finalize
+
+
+  # ----------------------------------------------------------
+  # MEDIUM
+  # ----------------------------------------------------------
+  #
+  # Initial reference profile populated from the current OFAT
+  # baseline. Review these values before treating this profile
+  # as the scientifically appropriate middle stringency level.
+  #
+  - experiment_id: medium
+
+    dada2:
+      max_ee_f: 2
+      max_ee_r: 2
+      trunc_q: 2
+
+    filtering:
+      min_reads: 3
+      min_samples: 3
+      sample_min_reads: 3
+      ntc_multiplier: 3
+
+    taxonomy:
+      min_identity: 98
+      min_query_coverage:  80
+      max_evalue: 1.0e-20
+
+
+  # ----------------------------------------------------------
+  # STRICT
+  # ----------------------------------------------------------
+  #
+  # Intended to retain a narrower set of reads, ASVs, and
+  # taxonomic assignments than the medium and permissive
+  # profiles.
+  #
+  - experiment_id: strict
+
+    dada2:
+      max_ee_f: 1       # TODO: finalize
+      max_ee_r: 1       # TODO: finalize
+      trunc_q: 3        # TODO: finalize
+
+    filtering:
+      min_reads: 5          # TODO: finalize
+      min_samples: 5        # TODO: finalize
+      sample_min_reads: 5   # TODO: finalize
+      ntc_multiplier: 5     # TODO: verify direction, then finalize
+
+    taxonomy:
+      min_identity: 99          # TODO: finalize
+      min_query_coverage: 95    # TODO: finalize
+      max_evalue: 1.0e-20            # TODO: finalize
+
+
+# ============================================================
+# CONFIGURATION NOTES
+# ============================================================
+#
+# 1. Profiles are complete configurations, not OFAT deltas.
+#
+# 2. DADA2 changes require rerunning DADA2 and all dependent
+#    downstream stages for that profile.
+#
+# 3. Filtering changes require rerunning filtering and its
+#    dependent downstream stages.
+#
+# 4. Taxonomy changes require rerunning taxonomy assignment/
+#    filtering and the corresponding downstream summaries.
+#
+# 5. BLAST retrieval remains fixed across profiles.
+#
+# 6. The stringency workflow should validate:
+#      - exactly three profiles are present;
+#      - profile IDs are unique;
+#      - all required parameters are present and numeric;
+#      - permissive, medium, and strict values follow the
+#        intended direction wherever parameter direction is
+#        unambiguous;
+#      - ntc_multiplier direction matches the actual filtering
+#        implementation.
+#
+# 7. Do not use the OFAT registry generator for this file.
+#    The stringency branch will have its own configuration
+#    validation and profile registry.
+#

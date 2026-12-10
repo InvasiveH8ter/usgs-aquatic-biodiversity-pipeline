@@ -5,12 +5,22 @@
 threads: 10
 
 # Project root as mounted inside the QIIME 2 / workflow container
-base_dir: /qiime2_project
+base_dir: .
 
 # Input data
 fastq_subdir: data
 metadata: resources/metadata.tsv
-experiments_config: config/experiments.yml
+
+# ============================================================
+# EXPERIMENTAL MODE
+# ============================================================
+
+# Available modes:
+#   ofat       - Existing one-factor-at-a-time experiment
+#   stringency - Three coordinated stringency profiles
+
+experiment_mode: stringency
+
 # Deterministic subset for workflow testing.
 # Set to 0 for the complete dataset.
 test_fraction: 0

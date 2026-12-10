@@ -1,3 +1,4 @@
+
 # ============================================================
 # QIIME 2 IMPORT TARGETS
 # ============================================================
@@ -5,6 +6,7 @@
 IMPORT_TARGETS = [
     str(RESULTS_ROOT / "imported" / "demux.qza")
 ]
+
 
 # ============================================================
 # QIIME 2 IMPORT
@@ -21,14 +23,15 @@ rule import_paired_end:
         f"{LOGS_ROOT}/import/import.log"
 
     shell:
-        """
+        r"""
+        set -euo pipefail
 
         {QIIME} tools import \
             --type 'SampleData[PairedEndSequencesWithQuality]' \
-            --input-path {input.manifest} \
+            --input-path {input.manifest:q} \
             --input-format PairedEndFastqManifestPhred33V2 \
-            --output-path {output.demux} \
-            > {log} 2>&1
+            --output-path {output.demux:q} \
+            > {log:q} 2>&1
         """
 
 
@@ -43,6 +46,7 @@ CUTADAPT_TARGETS = [
     str(RESULTS_ROOT / "cutadapt" / marker / "trimmed-summary.qzv")
     for marker in MARKERS
 ]
+
 
 # ============================================================
 # MARKER-SPECIFIC CUTADAPT
@@ -77,29 +81,30 @@ rule cutadapt:
     threads: 1
 
     shell:
-        """
+        r"""
+        set -euo pipefail
 
         # ----------------------------------------------------
         # Remove marker-specific primers
         # ----------------------------------------------------
 
         {QIIME} cutadapt trim-paired \
-            --i-demultiplexed-sequences {input.demux} \
+            --i-demultiplexed-sequences {input.demux:q} \
             --p-front-f '{params.primer_f}' \
             --p-front-r '{params.primer_r}' \
             --p-error-rate {params.error_rate} \
             --p-overlap {params.overlap} \
             --p-cores {threads} \
             {params.discard_flag} \
-            --o-trimmed-sequences {output.trimmed} \
-            > {log} 2>&1
+            --o-trimmed-sequences {output.trimmed:q} \
+            > {log:q} 2>&1
 
         # ----------------------------------------------------
         # Generate trimmed-read quality summary
         # ----------------------------------------------------
 
         {QIIME} demux summarize \
-            --i-data {output.trimmed} \
-            --o-visualization {output.summary} \
-            >> {log} 2>&1
+            --i-data {output.trimmed:q} \
+            --o-visualization {output.summary:q} \
+            >> {log:q} 2>&1
         """

@@ -31,19 +31,23 @@
 #
 # ============================================================
 
-
 # ============================================================
 # SHARED PATHS
 # ============================================================
 
-VISUALIZATION_RESULTS_ROOT = RESULTS_ROOT
+# All visualization artifacts belong to the OFAT branch.
+VISUALIZATION_RESULTS_ROOT = OFAT_RESULTS_ROOT
 
+# Logs resolve to logs/ofat/ through the central LOGS_ROOT.
 VISUALIZATION_LOGS_ROOT = LOGS_ROOT
 
 VISUALIZATION_RESULTS_DIR = (
     VISUALIZATION_RESULTS_ROOT
     / "visualization"
 )
+
+# OFAT visualization scripts have their own directory.
+VISUALIZATION_SCRIPT_DIR = Path(OFAT_SCRIPTS_DIR)
 
 
 # ============================================================
@@ -81,10 +85,8 @@ DADA2_VISUALIZATION_LOG = (
 )
 
 DADA2_VISUALIZATION_SCRIPT = (
-    BASE_DIR
-    / "workflow"
-    / "scripts"
-    / "visualize_dada2_effects.py"
+    VISUALIZATION_SCRIPT_DIR
+    / "ofat_visualize_dada2_effects.py"
 )
 
 
@@ -183,10 +185,8 @@ ASV_FILTERING_VISUALIZATION_LOG = (
 )
 
 ASV_FILTERING_VISUALIZATION_SCRIPT = (
-    BASE_DIR
-    / "workflow"
-    / "scripts"
-    / "visualize_asv_filtering_effects.py"
+    VISUALIZATION_SCRIPT_DIR
+    / "ofat_visualize_asv_filtering_effects.py"
 )
 
 
@@ -271,16 +271,12 @@ BLAST_VISUALIZATION_RESULTS_DIR = (
 )
 
 BLAST_VISUALIZATION_SCRIPT = (
-    BASE_DIR
-    / "workflow"
-    / "scripts"
-    / "visualize_blast_effects.py"
+    VISUALIZATION_SCRIPT_DIR
+    / "ofat_visualize_blast_effects.py"
 )
 
 BLAST_RETRIEVAL_EVALUATION_DIR = (
-    RESULTS_ROOT
-    / "evaluation"
-    / "blast_retrieval"
+    SYNTHESIS_EVALUATION_BLAST_DIR
 )
 
 BLAST_VISUALIZATION_LOG = (
@@ -420,10 +416,8 @@ TAXONOMY_VISUALIZATION_RESULTS_DIR = (
 )
 
 TAXONOMY_VISUALIZATION_SCRIPT = (
-    BASE_DIR
-    / "workflow"
-    / "scripts"
-    / "visualize_taxonomy_effects.py"
+    VISUALIZATION_SCRIPT_DIR
+    / "ofat_visualize_taxonomy_effects.py"
 )
 
 TAXONOMY_VISUALIZATION_LOG = (
@@ -479,11 +473,7 @@ rule visualize_taxonomy_effects:
     threads: 1
 
     log:
-        str(
-            VISUALIZATION_LOGS_ROOT
-            / "visualization"
-            / "taxonomy_visualization.log"
-        )
+        str(TAXONOMY_VISUALIZATION_LOG)
 
     shell:
         r"""

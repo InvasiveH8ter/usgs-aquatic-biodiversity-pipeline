@@ -78,7 +78,7 @@ baseline:
 
   dada2:
 
-    max_ee_f: 2
+    max_ee_f: 1
     max_ee_r: 1
     trunc_q: 2
 
@@ -95,7 +95,7 @@ baseline:
     min_reads: 1
     min_samples: 1
     sample_min_reads: 1
-    ntc_multiplier: 3
+    ntc_multiplier: 1
 
 
   # ----------------------------------------------------------
@@ -114,7 +114,7 @@ baseline:
   taxonomy:
 
     min_identity: 97
-    min_query_coverage: 90
+    min_query_coverage: 70
 
     # Held constant across taxonomy experiments.
     max_evalue: 1.0e-20
@@ -138,7 +138,7 @@ dada2:
   - experiment_id: max_ee_f_001
     baseline_id: baseline
     parameter: max_ee_f
-    value: 1
+    value: 2
 
   - experiment_id: max_ee_f_003
     baseline_id: baseline
@@ -282,10 +282,10 @@ filtering:
 
   # Negative-control contamination multiplier
 
-  - experiment_id: ntc_multiplier_001
+  - experiment_id: ntc_multiplier_003
     baseline_id: baseline
     parameter: ntc_multiplier
-    value: 1
+    value: 3
 
   - experiment_id: ntc_multiplier_002
     baseline_id: baseline
@@ -362,16 +362,6 @@ taxonomy:
 
   # Minimum sequence identity
 
-  - experiment_id: identity_090
-    baseline_id: baseline
-    parameter: min_identity
-    value: 90
-
-  - experiment_id: identity_095
-    baseline_id: baseline
-    parameter: min_identity
-    value: 95
-
   - experiment_id: identity_098
     baseline_id: baseline
     parameter: min_identity
@@ -384,11 +374,6 @@ taxonomy:
 
 
   # Minimum query coverage
-
-  - experiment_id: coverage_070
-    baseline_id: baseline
-    parameter: min_query_coverage
-    value: 70
 
   - experiment_id: coverage_080
     baseline_id: baseline

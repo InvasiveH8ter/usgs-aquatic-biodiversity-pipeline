@@ -10,12 +10,12 @@
 #   marker × DADA2 configuration × filtering configuration
 #
 # Inputs:
-#   results/exports/dada2/{marker}/{dada2_id}/
+#   results/ofat/exports/dada2/{marker}/{dada2_id}/
 #       feature-table/feature-table.tsv
 #       rep-seqs/dna-sequences.fasta
 #
 # Outputs:
-#   results/filtering/{marker}/{dada2_id}/{filtering_id}/
+#   results/ofat/filtering/{marker}/{dada2_id}/{filtering_id}/
 #       filtered/
 #           feature-table.tsv
 #           rep-seqs.fasta
@@ -38,14 +38,12 @@ from pathlib import Path
 # PATHS AND SCRIPT
 # ============================================================
 
-FILTERING_RESULTS_ROOT = Path(RESULTS_ROOT)
+FILTERING_RESULTS_ROOT = Path(OFAT_RESULTS_ROOT)
 FILTERING_LOGS_ROOT = Path(LOGS_ROOT)
 FILTERING_METADATA = Path(METADATA_FILE)
 
 FILTERING_SCRIPT = (
-    Path(BASE_DIR)
-    / "workflow"
-    / "scripts"
+    Path(SHARED_SCRIPTS_DIR)
     / "filter_asvs.py"
 )
 
@@ -412,7 +410,6 @@ rule filter_asvs:
 
         script=str(FILTERING_SCRIPT)
 
-
     output:
         feature_table=(
             str(FILTERING_RESULTS_ROOT)
@@ -462,7 +459,6 @@ rule filter_asvs:
             + "treatment_summary.tsv"
         )
 
-
     params:
         outdir=lambda wc: str(
             filtering_output_dir(
@@ -499,7 +495,6 @@ rule filter_asvs:
 
         mock_samples=MOCK_SAMPLES
 
-
     log:
         str(
             FILTERING_LOGS_ROOT
@@ -509,9 +504,7 @@ rule filter_asvs:
             / "{filtering_id}.log"
         )
 
-
     threads: 1
-
 
     wildcard_constraints:
         marker="|".join(
@@ -525,7 +518,6 @@ rule filter_asvs:
         filtering_id="|".join(
             re.escape(x) for x in FILTERING_IDS
         )
-
 
     shell:
         r"""

@@ -22,7 +22,10 @@
 # SHARED PATHS AND CONFIGURATION
 # ============================================================
 
-SYNTHESIS_RESULTS_ROOT = RESULTS_ROOT
+# All synthesis artifacts belong to the OFAT results branch.
+SYNTHESIS_RESULTS_ROOT = OFAT_RESULTS_ROOT
+
+# Logs resolve to logs/ofat/ through the central LOGS_ROOT.
 SYNTHESIS_LOGS_ROOT = LOGS_ROOT
 
 SYNTHESIS_RESULTS_DIR = (
@@ -33,16 +36,15 @@ SYNTHESIS_LOG_DIR = (
     SYNTHESIS_LOGS_ROOT / "synthesis"
 )
 
-SYNTHESIS_SCRIPT_DIR = (
-    BASE_DIR / "workflow" / "scripts"
-)
+# OFAT synthesis scripts have their own directory.
+SYNTHESIS_SCRIPT_DIR = Path(OFAT_SCRIPTS_DIR)
 
 SYNTHESIS_CONFIG_FILE = (
-    BASE_DIR / "config" / "config.yml"
+    Path(BASE_DIR) / "config" / "config.yml"
 )
 
 SYNTHESIS_EXPERIMENTS_FILE = (
-    BASE_DIR / "config" / "experiments.yml"
+    Path(BASE_DIR) / "config" / "ofat_experiments.yml"
 )
 
 
@@ -51,7 +53,7 @@ SYNTHESIS_EXPERIMENTS_FILE = (
 # ============================================================
 
 SYNTHESIS_REGISTRY_FILE = (
-    RESULTS_ROOT
+    OFAT_RESULTS_ROOT
     / "experiments"
     / "registry.tsv"
 )
@@ -66,7 +68,7 @@ SYNTHESIS_MARKERS = list(MARKERS)
 # ============================================================
 
 SYNTHESIS_EVALUATION_RESULTS_DIR = (
-    RESULTS_ROOT / "evaluation"
+    OFAT_RESULTS_ROOT / "evaluation"
 )
 
 SYNTHESIS_EVALUATION_DADA2_DIR = (
@@ -84,7 +86,6 @@ SYNTHESIS_EVALUATION_BLAST_DIR = (
 SYNTHESIS_EVALUATION_TAXONOMY_DIR = (
     SYNTHESIS_EVALUATION_RESULTS_DIR / "taxonomy"
 )
-
 
 # ============================================================
 # STAGE-SPECIFIC SYNTHESIS OUTPUT DIRECTORIES
@@ -183,7 +184,7 @@ SYNTHESIS_DADA2_INPUTS = {
 # ============================================================
 
 SYNTHESIZE_DADA2_SCRIPT = (
-    SYNTHESIS_SCRIPT_DIR / "dada2_synthesis.py"
+    SYNTHESIS_SCRIPT_DIR / "ofat_dada2_synthesis.py"
 )
 
 
@@ -339,7 +340,7 @@ rule synthesize_dada2:
 
 ASV_FILTERING_SYNTHESIS_SCRIPT = (
     SYNTHESIS_SCRIPT_DIR
-    / "asv_filtering_synthesis.py"
+    / "ofat_asv_filtering_synthesis.py"
 )
 
 
@@ -354,9 +355,7 @@ ASV_FILTERING_DADA2_CONFIGS = DADA2_IDS
 ASV_FILTERING_CONFIGS = FILTERING_IDS
 
 ASV_FILTERING_EVALUATION_DIR = (
-    RESULTS_ROOT
-    / "evaluation"
-    / "asv_filters"
+    SYNTHESIS_EVALUATION_FILTERING_DIR
 )
 
 
@@ -537,7 +536,7 @@ rule synthesize_asv_filtering:
 
 SYNTHESIZE_BLAST_SCRIPT = (
     SYNTHESIS_SCRIPT_DIR
-    / "blast_retrieval_synthesis.py"
+    / "ofat_blast_retrieval_synthesis.py"
 )
 
 
@@ -550,9 +549,7 @@ BLAST_SYNTHESIS_MARKERS = MARKERS
 BLAST_RETRIEVAL_SYNTHESIS_IDS = BLAST_RETRIEVAL_IDS
 
 BLAST_EVALUATION_DIR = (
-    RESULTS_ROOT
-    / "evaluation"
-    / "blast_retrieval"
+    SYNTHESIS_EVALUATION_BLAST_DIR
 )
 
 
@@ -758,7 +755,7 @@ rule synthesize_blast:
 
 SYNTHESIZE_TAXONOMY_SCRIPT = (
     SYNTHESIS_SCRIPT_DIR
-    / "taxonomy_synthesis.py"
+    / "ofat_taxonomy_synthesis.py"
 )
 
 
@@ -771,9 +768,7 @@ TAXONOMY_SYNTHESIS_MARKERS = MARKERS
 TAXONOMY_SYNTHESIS_IDS = TAXONOMY_IDS
 
 TAXONOMY_EVALUATION_DIR = (
-    RESULTS_ROOT
-    / "evaluation"
-    / "taxonomy"
+    SYNTHESIS_EVALUATION_TAXONOMY_DIR
 )
 
 
@@ -832,6 +827,10 @@ rule synthesize_taxonomy:
             SYNTHESIZE_TAXONOMY_SCRIPT
         ),
 
+        experiments=str(
+            SYNTHESIS_EXPERIMENTS_FILE
+        ),
+
         registry=str(
             SYNTHESIS_REGISTRY_FILE
         ),
@@ -878,6 +877,7 @@ rule synthesize_taxonomy:
         mkdir -p {params.output_dir:q}
 
         python {input.script:q} \
+            --experiments {input.experiments:q} \
             --registry {input.registry:q} \
             --evaluation-dir {params.evaluation_dir:q} \
             --outdir {params.output_dir:q} \
