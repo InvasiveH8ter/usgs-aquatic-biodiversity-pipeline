@@ -50,14 +50,6 @@ Outputs:
     evaluation_metadata.json
     evaluation.log
 
-    plots/
-        asv_retention.png
-        read_retention.png
-        sample_asv_richness.png
-        sample_read_retention.png
-        filtered_profile_similarity.png
-        asv_prevalence.png
-
 Interpretation:
     These comparisons represent complete-profile filtering effects.
     They do not isolate the effect of individual filtering parameters.
@@ -76,10 +68,6 @@ import logging
 import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
@@ -95,10 +83,6 @@ EXPECTED_PROFILES = [
     "strict",
 ]
 
-PROFILE_ORDER = {
-    profile: index
-    for index, profile in enumerate(EXPECTED_PROFILES)
-}
 
 UNFILTERED_TABLE_RELATIVE_PATH = (
     Path("feature-table") / "feature-table.tsv"
@@ -1208,223 +1192,7 @@ def compare_sample_profiles(
     return pd.DataFrame(rows)
 
 
-# ============================================================
-# PLOTTING
-# ============================================================
 
-def make_plots(
-    marker: str,
-    run_summary: pd.DataFrame,
-    sample_metrics: pd.DataFrame,
-    pairwise_filtered: pd.DataFrame,
-    asv_metrics: pd.DataFrame,
-    plot_dir: Path,
-) -> None:
-    """Generate marker-specific filtering evaluation plots."""
-
-    plot_dir.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    summary = (
-        run_summary
-        .set_index("profile_id")
-        .reindex(EXPECTED_PROFILES)
-    )
-
-    # --------------------------------------------------------
-    # ASV RETENTION
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    ax.bar(
-        EXPECTED_PROFILES,
-        summary["asv_retention"] * 100,
-    )
-
-    ax.set_ylim(0, 100)
-    ax.set_title(f"{marker}: ASV retention after filtering")
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("ASVs retained (%)")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "asv_retention.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # READ RETENTION
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    ax.bar(
-        EXPECTED_PROFILES,
-        summary["read_retention"] * 100,
-    )
-
-    ax.set_ylim(0, 100)
-    ax.set_title(f"{marker}: Read retention after filtering")
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Reads retained (%)")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "read_retention.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # SAMPLE ASV RICHNESS
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    richness_groups = []
-
-    for profile_id in EXPECTED_PROFILES:
-
-        values = sample_metrics.loc[
-            sample_metrics["profile_id"] == profile_id,
-            "filtered_asv_richness",
-        ].dropna().values
-
-        richness_groups.append(values)
-
-    ax.boxplot(
-        richness_groups,
-        tick_labels=EXPECTED_PROFILES,
-        showfliers=True,
-    )
-
-    ax.set_title(
-        f"{marker}: Per-sample ASV richness after filtering"
-    )
-
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Filtered ASV richness")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "sample_asv_richness.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # SAMPLE READ RETENTION
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    retention_groups = []
-
-    for profile_id in EXPECTED_PROFILES:
-
-        values = sample_metrics.loc[
-            sample_metrics["profile_id"] == profile_id,
-            "read_retention",
-        ].dropna().values
-
-        retention_groups.append(
-            values * 100
-        )
-
-    ax.boxplot(
-        retention_groups,
-        tick_labels=EXPECTED_PROFILES,
-        showfliers=True,
-    )
-
-    ax.set_ylim(0, 105)
-    ax.set_title(
-        f"{marker}: Per-sample read retention"
-    )
-
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Reads retained (%)")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "sample_read_retention.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # FILTERED PROFILE SIMILARITY
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    labels = [
-        f"{row.profile_a} vs. {row.profile_b}"
-        for row in pairwise_filtered.itertuples()
-    ]
-
-    ax.bar(
-        labels,
-        pairwise_filtered["jaccard_similarity"],
-    )
-
-    ax.set_ylim(0, 1)
-    ax.set_title(
-        f"{marker}: Pairwise filtered ASV similarity"
-    )
-
-    ax.set_xlabel("Profile comparison")
-    ax.set_ylabel("Jaccard similarity")
-
-    ax.tick_params(
-        axis="x",
-        rotation=25,
-    )
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "filtered_profile_similarity.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # ASV PREVALENCE
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    for profile_id in EXPECTED_PROFILES:
-
-        subset = asv_metrics.loc[
-            asv_metrics["profile_id"] == profile_id
-        ]
-
-        ax.hist(
-            subset["unfiltered_prevalence"],
-            bins=20,
-            alpha=0.35,
-            label=profile_id,
-        )
-
-    ax.set_title(
-        f"{marker}: ASV prevalence before filtering"
-    )
-
-    ax.set_xlabel("Number of samples containing ASV")
-    ax.set_ylabel("Number of ASVs")
-    ax.legend(title="Profile")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "asv_prevalence.png",
-        dpi=300,
-    )
-    plt.close(fig)
 
 
 # ============================================================
@@ -1825,19 +1593,6 @@ def main() -> None:
         outdir=outdir,
         marker=marker,
         profiles=profiles,
-    )
-
-    # --------------------------------------------------------
-    # PLOTS
-    # --------------------------------------------------------
-
-    make_plots(
-        marker=marker,
-        run_summary=run_summary,
-        sample_metrics=sample_metrics,
-        pairwise_filtered=pairwise_filtered,
-        asv_metrics=asv_metrics,
-        plot_dir=outdir / "plots",
     )
 
     # --------------------------------------------------------

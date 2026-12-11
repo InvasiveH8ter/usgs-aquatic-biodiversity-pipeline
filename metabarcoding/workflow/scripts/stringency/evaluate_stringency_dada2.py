@@ -33,14 +33,10 @@ Outputs:
     input_validation.csv
     pairwise_config_comparison.csv
     sample_config_comparison.csv
+    denoising_stats_by_sample.csv
     denoising_stats_summary.csv
-
-    plots/
-        asv_counts.png
-        total_reads.png
-        sample_asv_richness.png
-        sample_read_counts.png
-        profile_similarity.png
+    evaluation_metadata.json
+    evaluation.log
 
 Interpretation:
     These are complete-profile comparisons. Because the stringency
@@ -55,14 +51,9 @@ import argparse
 import itertools
 import json
 import logging
-import re
 import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
@@ -83,11 +74,6 @@ REP_SEQS_RELATIVE_PATH = (
 )
 
 DENOISING_STATS_RELATIVE_PATH = Path("denoising-stats.tsv")
-
-PROFILE_ORDER = {
-    profile: index
-    for index, profile in enumerate(EXPECTED_PROFILES)
-}
 
 
 # ============================================================
@@ -157,6 +143,7 @@ def validate_profile_sample_universes(
                 f"Missing samples: {sorted(missing)}; "
                 f"unexpected samples: {sorted(unexpected)}."
             )
+
 
 def load_stringency_profiles(experiments_file: Path) -> dict:
     """
@@ -339,7 +326,6 @@ def classify_sample(sample_id: str, sample_groups: dict) -> str:
 # INPUT FILE READING
 # ============================================================
 
-
 def read_feature_table(path: Path) -> pd.DataFrame:
     """
     Read a QIIME 2 exported feature table.
@@ -431,7 +417,6 @@ def read_feature_table(path: Path) -> pd.DataFrame:
         )
 
     return table
-
 
 
 def read_fasta_ids(path: Path) -> set:
@@ -896,169 +881,6 @@ def compare_profiles(
 
 
 # ============================================================
-# PLOTTING
-# ============================================================
-
-def make_plots(
-    marker: str,
-    run_summary: pd.DataFrame,
-    sample_metrics: pd.DataFrame,
-    pairwise_comparison: pd.DataFrame,
-    plot_dir: Path,
-) -> None:
-    """Generate marker-specific DADA2 evaluation plots."""
-
-    plot_dir.mkdir(parents=True, exist_ok=True)
-
-    profile_order = EXPECTED_PROFILES
-
-    summary = (
-        run_summary
-        .set_index("profile_id")
-        .reindex(profile_order)
-    )
-
-    # --------------------------------------------------------
-    # ASV COUNTS
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    ax.bar(
-        profile_order,
-        summary["asv_count"],
-    )
-
-    ax.set_title(f"{marker}: DADA2 ASV recovery")
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Number of ASVs")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "asv_counts.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # TOTAL READS
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    ax.bar(
-        profile_order,
-        summary["total_reads"],
-    )
-
-    ax.set_title(f"{marker}: Total retained reads")
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Total reads")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "total_reads.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # SAMPLE ASV RICHNESS
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    richness_groups = [
-        sample_metrics.loc[
-            sample_metrics["profile_id"] == profile_id,
-            "asv_richness",
-        ].dropna().values
-        for profile_id in profile_order
-    ]
-
-    ax.boxplot(
-        richness_groups,
-        tick_labels=profile_order,
-        showfliers=True,
-    )
-
-    ax.set_title(f"{marker}: Per-sample ASV richness")
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("ASV richness")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "sample_asv_richness.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # SAMPLE READ COUNTS
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    read_groups = [
-        sample_metrics.loc[
-            sample_metrics["profile_id"] == profile_id,
-            "total_reads",
-        ].dropna().values
-        for profile_id in profile_order
-    ]
-
-    ax.boxplot(
-        read_groups,
-        tick_labels=profile_order,
-        showfliers=True,
-    )
-
-    ax.set_title(f"{marker}: Per-sample retained reads")
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Read count")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "sample_read_counts.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # PROFILE SIMILARITY
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    pair_labels = [
-        f"{row.profile_a} vs. {row.profile_b}"
-        for row in pairwise_comparison.itertuples()
-    ]
-
-    ax.bar(
-        pair_labels,
-        pairwise_comparison["jaccard_similarity"],
-    )
-
-    ax.set_ylim(0, 1)
-    ax.set_title(f"{marker}: Pairwise ASV Jaccard similarity")
-    ax.set_xlabel("Profile comparison")
-    ax.set_ylabel("Jaccard similarity")
-
-    ax.tick_params(
-        axis="x",
-        rotation=25,
-    )
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "profile_similarity.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-
-# ============================================================
 # OUTPUT
 # ============================================================
 
@@ -1323,6 +1145,7 @@ def main() -> None:
         marker=marker,
         tables=tables,
     )
+
     # --------------------------------------------------------
     # COMBINE PROFILE RESULTS
     # --------------------------------------------------------
@@ -1414,18 +1237,6 @@ def main() -> None:
         outdir=outdir,
         marker=marker,
         profiles=profiles,
-    )
-
-    # --------------------------------------------------------
-    # PLOTS
-    # --------------------------------------------------------
-
-    make_plots(
-        marker=marker,
-        run_summary=run_summary,
-        sample_metrics=sample_metrics,
-        pairwise_comparison=pairwise_comparison,
-        plot_dir=outdir / "plots",
     )
 
     # --------------------------------------------------------

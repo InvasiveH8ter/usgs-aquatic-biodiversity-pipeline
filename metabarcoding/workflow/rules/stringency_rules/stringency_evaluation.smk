@@ -124,6 +124,7 @@ if len(STRINGENCY_TAXONOMY_IDS) != len(set(STRINGENCY_TAXONOMY_IDS)):
         "Duplicate stringency taxonomy profile IDs detected."
     )
 
+
 # ============================================================
 # PATHS
 # ============================================================
@@ -180,6 +181,7 @@ STRINGENCY_TAXONOMY_EVALUATION_SCRIPT = (
 #   - Exported feature tables
 #   - Exported representative sequences
 #   - Exported denoising statistics
+#   - Configuration and experiment registry
 #
 # Output:
 #   results/stringency/evaluation/dada2/{marker}/
@@ -239,6 +241,14 @@ rule evaluate_stringency_dada2:
             profile_id=STRINGENCY_DADA2_IDS,
         ),
 
+        config_file=str(
+            STRINGENCY_EVALUATION_CONFIG_FILE
+        ),
+
+        experiments_file=str(
+            STRINGENCY_EVALUATION_EXPERIMENTS_FILE
+        ),
+
         script=str(
             STRINGENCY_DADA2_EVALUATION_SCRIPT
         ),
@@ -253,14 +263,6 @@ rule evaluate_stringency_dada2:
         ),
 
     params:
-        config_file=str(
-            STRINGENCY_EVALUATION_CONFIG_FILE
-        ),
-
-        experiments_file=str(
-            STRINGENCY_EVALUATION_EXPERIMENTS_FILE
-        ),
-
         results_root=str(
             RESULTS_ROOT
         ),
@@ -283,8 +285,8 @@ rule evaluate_stringency_dada2:
 
         python {input.script:q} \
             --marker {wildcards.marker:q} \
-            --config {params.config_file:q} \
-            --experiments {params.experiments_file:q} \
+            --config {input.config_file:q} \
+            --experiments {input.experiments_file:q} \
             --results-root {params.results_root:q} \
             --outdir {output.evaluation_dir:q} \
             > {log:q} 2>&1
@@ -301,6 +303,7 @@ rule evaluate_stringency_dada2:
 #   - The unfiltered DADA2 feature table for each profile
 #   - The corresponding filtered feature table
 #   - The corresponding unfiltered and filtered sequences
+#   - Configuration and experiment registry
 #
 # This evaluates filtering consequences within each complete
 # stringency profile and compares those consequences across
@@ -377,6 +380,14 @@ rule evaluate_stringency_filtering:
             profile_id=STRINGENCY_FILTERING_IDS,
         ),
 
+        config_file=str(
+            STRINGENCY_EVALUATION_CONFIG_FILE
+        ),
+
+        experiments_file=str(
+            STRINGENCY_EVALUATION_EXPERIMENTS_FILE
+        ),
+
         script=str(
             STRINGENCY_FILTERING_EVALUATION_SCRIPT
         ),
@@ -391,14 +402,6 @@ rule evaluate_stringency_filtering:
         ),
 
     params:
-        config_file=str(
-            STRINGENCY_EVALUATION_CONFIG_FILE
-        ),
-
-        experiments_file=str(
-            STRINGENCY_EVALUATION_EXPERIMENTS_FILE
-        ),
-
         results_root=str(
             RESULTS_ROOT
         ),
@@ -421,8 +424,8 @@ rule evaluate_stringency_filtering:
 
         python {input.script:q} \
             --marker {wildcards.marker:q} \
-            --config {params.config_file:q} \
-            --experiments {params.experiments_file:q} \
+            --config {input.config_file:q} \
+            --experiments {input.experiments_file:q} \
             --results-root {params.results_root:q} \
             --outdir {output.evaluation_dir:q} \
             > {log:q} 2>&1
@@ -440,6 +443,7 @@ rule evaluate_stringency_filtering:
 #   - Unfiltered taxonomy assignments for each profile
 #   - Taxonomic assignment rates and resolution
 #   - Agreement and differences across complete profiles
+#   - Configuration and experiment registry
 #
 # Taxonomy thresholds are profile-specific and are not
 # interpreted as isolated parameter effects.
@@ -513,6 +517,14 @@ rule evaluate_stringency_taxonomy:
             profile_id=STRINGENCY_TAXONOMY_IDS,
         ),
 
+        config_file=str(
+            STRINGENCY_EVALUATION_CONFIG_FILE
+        ),
+
+        experiments_file=str(
+            STRINGENCY_EVALUATION_EXPERIMENTS_FILE
+        ),
+
         script=str(
             STRINGENCY_TAXONOMY_EVALUATION_SCRIPT
         ),
@@ -527,14 +539,6 @@ rule evaluate_stringency_taxonomy:
         ),
 
     params:
-        config_file=str(
-            STRINGENCY_EVALUATION_CONFIG_FILE
-        ),
-
-        experiments_file=str(
-            STRINGENCY_EVALUATION_EXPERIMENTS_FILE
-        ),
-
         results_root=str(
             RESULTS_ROOT
         ),
@@ -557,8 +561,8 @@ rule evaluate_stringency_taxonomy:
 
         python {input.script:q} \
             --marker {wildcards.marker:q} \
-            --config {params.config_file:q} \
-            --experiments {params.experiments_file:q} \
+            --config {input.config_file:q} \
+            --experiments {input.experiments_file:q} \
             --results-root {params.results_root:q} \
             --outdir {output.evaluation_dir:q} \
             > {log:q} 2>&1

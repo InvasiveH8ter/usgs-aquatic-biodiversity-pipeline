@@ -325,6 +325,7 @@ elif EXPERIMENT_MODE == "stringency":
     include: "rules/stringency_rules/stringency_blast_asvs.smk"
     include: "rules/stringency_rules/stringency_taxonomy_artifacts.smk"
     include: "rules/stringency_rules/stringency_evaluation.smk"
+    include: "rules/stringency_rules/stringency_visualization.smk"
 
 
     # --------------------------------------------------------
@@ -339,6 +340,7 @@ elif EXPERIMENT_MODE == "stringency":
         *STRINGENCY_BLAST_TARGETS,
         *STRINGENCY_TAXONOMY_TARGETS,
         *STRINGENCY_EVALUATION_TARGETS,
+        *STRINGENCY_VISUALIZATION_TARGETS,
     ]
 
     ALL_TARGETS = [

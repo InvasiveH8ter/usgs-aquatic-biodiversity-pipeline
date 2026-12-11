@@ -53,13 +53,6 @@ Outputs:
     evaluation_metadata.json
     evaluation.log
 
-    plots/
-        assignment_rates.png
-        rank_assignment_rates.png
-        taxonomic_resolution.png
-        profile_taxonomy_agreement.png
-        filtered_unfiltered_agreement.png
-
 Taxonomic ranks:
     domain
     phylum
@@ -88,10 +81,6 @@ import logging
 import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
@@ -122,10 +111,6 @@ TAXONOMIC_RANKS = [
     "species",
 ]
 
-PROFILE_ORDER = {
-    profile: index
-    for index, profile in enumerate(EXPECTED_PROFILES)
-}
 
 RESOLUTION_ORDER = [
     "unassigned",
@@ -480,12 +465,6 @@ def add_assignment_fields(
     )
 
     return assignments
-
-
-# ============================================================
-# INPUT VALIDATION
-# ============================================================
-
 
 # ============================================================
 # INPUT VALIDATION
@@ -1450,272 +1429,6 @@ def compare_filtered_unfiltered(
 
 
 # ============================================================
-# PLOTTING
-# ============================================================
-
-def make_plots(
-    marker: str,
-    run_summary: pd.DataFrame,
-    rank_summary: pd.DataFrame,
-    pairwise_agreement: pd.DataFrame,
-    filtered_unfiltered_agreement: pd.DataFrame,
-    plot_dir: Path,
-) -> None:
-    """Generate marker-specific taxonomy evaluation plots."""
-
-    plot_dir.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    # --------------------------------------------------------
-    # OVERALL ASSIGNMENT RATES
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    x = np.arange(len(EXPECTED_PROFILES))
-    width = 0.35
-
-    for index, branch in enumerate(BRANCHES):
-
-        subset = (
-            run_summary.loc[
-                run_summary["branch"] == branch
-            ]
-            .set_index("profile_id")
-            .reindex(EXPECTED_PROFILES)
-        )
-
-        ax.bar(
-            x + (index - 0.5) * width,
-            subset["assignment_rate"] * 100,
-            width,
-            label=branch,
-        )
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(EXPECTED_PROFILES)
-
-    ax.set_ylim(0, 100)
-
-    ax.set_title(
-        f"{marker}: Overall taxonomic assignment rates"
-    )
-
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("ASVs assigned (%)")
-    ax.legend(title="Taxonomy branch")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "assignment_rates.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # RANK ASSIGNMENT RATES
-    # --------------------------------------------------------
-
-    fig, ax = plt.subplots(figsize=(10, 6))
-
-    for branch in BRANCHES:
-
-        subset = rank_summary.loc[
-            rank_summary["branch"] == branch
-        ]
-
-        for profile_id in EXPECTED_PROFILES:
-
-            profile_data = (
-                subset.loc[
-                    subset["profile_id"] == profile_id
-                ]
-                .set_index("rank")
-                .reindex(TAXONOMIC_RANKS)
-            )
-
-            ax.plot(
-                TAXONOMIC_RANKS,
-                profile_data["assignment_fraction"] * 100,
-                marker="o",
-                label=f"{profile_id} ({branch})",
-            )
-
-    ax.set_ylim(0, 100)
-
-    ax.set_title(
-        f"{marker}: Taxonomic assignment by rank"
-    )
-
-    ax.set_xlabel("Taxonomic rank")
-    ax.set_ylabel("ASVs assigned (%)")
-
-    ax.legend(
-        title="Profile / branch",
-        fontsize=8,
-    )
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "rank_assignment_rates.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # TAXONOMIC RESOLUTION
-    # --------------------------------------------------------
-
-    resolution_columns = [
-        f"asvs_resolved_to_{rank}"
-        for rank in RESOLUTION_ORDER
-    ]
-
-    fig, ax = plt.subplots(figsize=(11, 6))
-
-    x = np.arange(len(EXPECTED_PROFILES))
-    width = 0.12
-
-    for resolution_index, resolution in enumerate(
-        RESOLUTION_ORDER
-    ):
-
-        for branch_index, branch in enumerate(BRANCHES):
-
-            subset = (
-                run_summary.loc[
-                    run_summary["branch"] == branch
-                ]
-                .set_index("profile_id")
-                .reindex(EXPECTED_PROFILES)
-            )
-
-            offset = (
-                resolution_index * width
-                + (branch_index * width * 0.5)
-            )
-
-            ax.bar(
-                x + offset,
-                subset[
-                    f"asvs_resolved_to_{resolution}"
-                ],
-                width * 0.5,
-                label=f"{resolution} ({branch})",
-            )
-
-    ax.set_xticks(
-        x + (len(RESOLUTION_ORDER) * width / 2)
-    )
-
-    ax.set_xticklabels(
-        EXPECTED_PROFILES
-    )
-
-    ax.set_title(
-        f"{marker}: Taxonomic resolution distribution"
-    )
-
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Number of ASVs")
-
-    ax.legend(
-        title="Resolution / branch",
-        fontsize=7,
-        ncol=2,
-    )
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "taxonomic_resolution.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # PROFILE TAXONOMY AGREEMENT
-    # --------------------------------------------------------
-
-    agreement_data = pairwise_agreement.loc[
-        pairwise_agreement["rank"] == "full_taxonomy"
-    ].copy()
-
-    fig, ax = plt.subplots(figsize=(9, 5))
-
-    if not agreement_data.empty:
-
-        labels = [
-            (
-                f"{row.profile_a} vs. {row.profile_b}\n"
-                f"{row.branch}"
-            )
-            for row in agreement_data.itertuples()
-        ]
-
-        ax.bar(
-            labels,
-            agreement_data["agreement_both_assigned"],
-        )
-
-    ax.set_ylim(0, 1)
-
-    ax.set_title(
-        f"{marker}: Full taxonomy agreement between profiles"
-    )
-
-    ax.set_xlabel("Profile comparison")
-    ax.set_ylabel("Agreement among jointly assigned ASVs")
-
-    ax.tick_params(
-        axis="x",
-        rotation=20,
-    )
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "profile_taxonomy_agreement.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-    # --------------------------------------------------------
-    # FILTERED / UNFILTERED AGREEMENT
-    # --------------------------------------------------------
-
-    agreement_data = filtered_unfiltered_agreement.loc[
-        filtered_unfiltered_agreement["rank"]
-        == "full_taxonomy"
-    ].copy()
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    if not agreement_data.empty:
-
-        ax.bar(
-            agreement_data["profile_id"],
-            agreement_data["agreement_both_assigned"],
-        )
-
-    ax.set_ylim(0, 1)
-
-    ax.set_title(
-        f"{marker}: Filtered vs. unfiltered taxonomy agreement"
-    )
-
-    ax.set_xlabel("Stringency profile")
-    ax.set_ylabel("Agreement among jointly assigned ASVs")
-
-    fig.tight_layout()
-    fig.savefig(
-        plot_dir / "filtered_unfiltered_agreement.png",
-        dpi=300,
-    )
-    plt.close(fig)
-
-
-# ============================================================
 # OUTPUT
 # ============================================================
 
@@ -2118,20 +1831,6 @@ def main() -> None:
         profiles=profiles,
     )
 
-    # --------------------------------------------------------
-    # PLOTS
-    # --------------------------------------------------------
-
-    make_plots(
-        marker=marker,
-        run_summary=run_summary,
-        rank_summary=rank_summary,
-        pairwise_agreement=pairwise_profile_agreement,
-        filtered_unfiltered_agreement=(
-            filtered_unfiltered_agreement
-        ),
-        plot_dir=outdir / "plots",
-    )
 
     # --------------------------------------------------------
     # FINAL SUMMARY
