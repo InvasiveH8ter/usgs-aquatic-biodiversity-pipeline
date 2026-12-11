@@ -345,24 +345,43 @@ nano config/config.yml
 
 The following sections should be reviewed before running the pipeline.
 
+## 5. Configure the main pipeline configuration
+
+The primary configuration file is:
+
+```bash
+config/config.yml
+```
+
+This file controls the project paths, input data, marker-specific settings, reference databases, shared workflow parameters, and the type of experiment to run.
+
+Open it:
+
+```bash
+nano config/config.yml
+```
+
+The following sections should be reviewed before running the pipeline.
+
 ### 5.1 Project paths and general settings
 
-The configuration includes:
+The configuration includes settings similar to:
 
 ```yaml
 threads: 10
 
-base_dir: /qiime2_project
+base_dir: /home/yourusername/projects/usgs-aquatic-biodiversity-pipeline/metabarcoding
 
 fastq_subdir: data
 metadata: resources/metadata.tsv
-experiments_config: config/experiments.yml
+
+experiment_mode: stringency
 
 test_fraction: 0
 test_seed: 42
 ```
 
-**`threads`**
+#### `threads`
 
 Sets the default number of threads used by the workflow.
 
@@ -370,17 +389,11 @@ The example value of 10 reflects the current tested configuration. Users with fe
 
 The Snakemake `--cores` command-line setting also limits total concurrent workflow resources.
 
-**`base_dir`**
+#### `base_dir`
 
 Defines the absolute Linux path to the metabarcoding project root.
 
-For example, if the project is located at:
-
-```text
-/home/yourusername/projects/usgs-aquatic-biodiversity-pipeline/metabarcoding
-```
-
-the configuration should contain:
+For example:
 
 ```yaml
 base_dir: /home/yourusername/projects/usgs-aquatic-biodiversity-pipeline/metabarcoding
@@ -390,7 +403,7 @@ The value must point to the directory containing `config/`, `data/`, `references
 
 Do not leave the example value `/qiime2_project` unless the project is actually mounted at that location in your environment.
 
-**`fastq_subdir`**
+#### `fastq_subdir`
 
 Identifies the raw sequencing input directory.
 
@@ -400,7 +413,7 @@ For the standard project structure:
 fastq_subdir: data
 ```
 
-**`metadata`**
+#### `metadata`
 
 Identifies the metadata file relative to the project root:
 
@@ -408,15 +421,55 @@ Identifies the metadata file relative to the project root:
 metadata: resources/metadata.tsv
 ```
 
-**`experiments_config`**
+#### `experiment_mode`
 
-Identifies the experimental parameter configuration:
+Selects which type of experiment the pipeline runs.
+
+Two modes are available:
 
 ```yaml
-experiments_config: config/experiments.yml
+experiment_mode: ofat
 ```
 
-**`test_fraction` and `test_seed`**
+or
+
+```yaml
+experiment_mode: stringency
+```
+
+**OFAT (one-factor-at-a-time) mode**
+
+Runs experiments that independently vary individual processing parameters while holding the other parameters at their baseline values. This allows users to evaluate the effect of individual parameter changes on outputs such as DADA2 denoising, ASV filtering, and taxonomic assignment.
+
+**Stringency mode**
+
+Runs complete processing profiles representing different levels of analytical stringency:
+
+- `permissive`
+- `medium`
+- `strict`
+
+Each profile applies its corresponding DADA2, filtering, and taxonomy settings as a complete configuration. This allows users to compare overall pipeline outcomes across increasingly stringent processing conditions.
+
+The selected mode determines which experiment configuration and workflow rules are used. The corresponding experiment parameter files are:
+
+```text
+config/ofat_experiments.yml
+config/stringency_experiments.yml
+```
+
+Only the configuration associated with the selected mode is used for that run. You do not need to modify the experiment parameter files unless you intend to change the experimental settings themselves.
+
+**Important:** Select one mode before running the pipeline. Outputs are organized into separate directories for each mode:
+
+```text
+results/ofat/
+results/stringency/
+```
+
+This keeps the results of the two experiment types separate.
+
+#### `test_fraction` and `test_seed`
 
 These settings support deterministic subset testing.
 
@@ -424,11 +477,14 @@ For the complete dataset:
 
 ```yaml
 test_fraction: 0
+test_seed: 42
 ```
 
-A value of zero means that the workflow should use the complete dataset rather than a subset.
+A value of zero means that the workflow uses the complete dataset rather than a subset.
 
-Do not change this setting for the initial full processing run unless intentionally testing a subset.
+A value greater than zero enables subset testing using the specified fraction of samples. The seed makes the subset selection reproducible.
+
+Do not change `test_fraction` for the initial full processing run unless intentionally testing a subset.
 
 ### 5.2 Marker-specific configuration
 
